@@ -3,7 +3,11 @@
 Static site for GitHub Pages. No build step.
 
 ## Files
-- `index.html` the whole site
+- `index.html` home page
+- `style.css` shared styles
+- `writing/index.html` list of posts
+- `writing/<slug>/index.html` one folder per post
+- `templates/post.html` copy this to start a post (it is marked noindex; the copy must drop that line)
 - `CNAME` tells GitHub Pages the custom domain
 - `.nojekyll` stops GitHub processing the files
 
@@ -16,5 +20,8 @@ Static site for GitHub Pages. No build step.
    - Add a CNAME for `www` pointing to `<your-github-username>.github.io`
 4. Back in Pages settings, wait for the DNS check, then tick Enforce HTTPS.
 
+## Adding a post
+Copy `templates/post.html` to `writing/<slug>/index.html`, fill it in, remove the `noindex` and TEMPLATE comment, then add an entry at the top of the list in `writing/index.html`. Share `https://geraintwaters.com/writing/<slug>/` on LinkedIn.
+
 ## Updating
-Edit `index.html`, commit, push. The site updates in about a minute.
+Edit the files, commit, push. The site updates in about a minute.

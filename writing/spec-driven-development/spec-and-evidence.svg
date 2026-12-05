@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">One spec, two kinds of evidence</title>
+  <desc id="d">A left-to-right diagram. On the left, the spec: business and compliance requirements, with two example requirements. In the middle, two lanes the spec feeds: tests for critical business flows, which are created, executed and maintained across critical applications, and scenarios, personas and evaluators for AI agents. On the right, the evidence: requirements shown as verified, not verified, or a gap. A return arrow runs from the evidence back to the spec, labelled: applications release, models and prompts change, so rerun, repair the tests and update the spec.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5d6475"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="#fbfaf7"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#14213d">
+
+    <!-- title -->
+    <text x="60" y="68" font-size="34" font-weight="700">One spec. Two kinds of evidence.</text>
+    <text x="60" y="98" font-size="19" fill="#5d6475" font-family="system-ui, Arial, sans-serif">Spec-driven testing for business flows and AI agents</text>
+
+    <!-- spec -->
+    <rect x="60" y="130" width="300" height="360" rx="14" fill="#0f766e"/>
+    <text x="210" y="176" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">The spec</text>
+    <text x="210" y="206" text-anchor="middle" font-size="17" fill="#d6efec">Business and compliance</text>
+    <text x="210" y="228" text-anchor="middle" font-size="17" fill="#d6efec">requirements</text>
+    <rect x="82" y="254" width="256" height="100" rx="10" fill="#0b5a54"/>
+    <text x="210" y="288" text-anchor="middle" font-size="17" fill="#ffffff">An approved order must</text>
+    <text x="210" y="312" text-anchor="middle" font-size="17" fill="#ffffff">reach billing with the</text>
+    <text x="210" y="336" text-anchor="middle" font-size="17" fill="#ffffff">right values</text>
+    <rect x="82" y="372" width="256" height="100" rx="10" fill="#0b5a54"/>
+    <text x="210" y="410" text-anchor="middle" font-size="17" fill="#ffffff">No account details before</text>
+    <text x="210" y="434" text-anchor="middle" font-size="17" fill="#ffffff">identity is verified</text>
+
+    <!-- arrows spec -> lanes -->
+    <line x1="364" y1="210" x2="444" y2="210" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+    <line x1="364" y1="410" x2="444" y2="410" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+
+    <!-- lane: business flows -->
+    <rect x="450" y="130" width="330" height="160" rx="12" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/>
+    <text x="474" y="164" font-size="14" font-weight="700" fill="#0b5a54" font-family="system-ui, Arial, sans-serif" letter-spacing="1.8">BUSINESS FLOWS</text>
+    <text x="474" y="202" font-size="22" font-weight="700">Tests created, executed</text>
+    <text x="474" y="230" font-size="22" font-weight="700">and maintained</text>
+    <text x="474" y="264" font-size="17" fill="#5d6475">across the critical applications</text>
+
+    <!-- lane: agents -->
+    <rect x="450" y="330" width="330" height="160" rx="12" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/>
+    <text x="474" y="364" font-size="14" font-weight="700" fill="#0b5a54" font-family="system-ui, Arial, sans-serif" letter-spacing="1.8">AI AGENTS</text>
+    <text x="474" y="402" font-size="22" font-weight="700">Scenarios, personas</text>
+    <text x="474" y="430" font-size="22" font-weight="700">and evaluators</text>
+    <text x="474" y="464" font-size="17" fill="#5d6475">multi-turn runs and tool calls</text>
+
+    <!-- arrows lanes -> evidence -->
+    <line x1="784" y1="210" x2="864" y2="210" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+    <line x1="784" y1="410" x2="864" y2="410" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+
+    <!-- evidence -->
+    <rect x="870" y="130" width="270" height="360" rx="14" fill="#14213d"/>
+    <text x="1005" y="176" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">Evidence</text>
+    <text x="1005" y="206" text-anchor="middle" font-size="17" fill="#c9cfdd">traced to each requirement</text>
+    <g font-size="19" fill="#ffffff">
+      <rect x="894" y="248" width="222" height="52" rx="10" fill="#22345f"/>
+      <circle cx="922" cy="274" r="9" fill="#2dd4bf"/>
+      <text x="944" y="281">Verified</text>
+      <rect x="894" y="320" width="222" height="52" rx="10" fill="#22345f"/>
+      <circle cx="922" cy="346" r="8" fill="none" stroke="#c9cfdd" stroke-width="3"/>
+      <text x="944" y="353">Not verified</text>
+      <rect x="894" y="392" width="222" height="52" rx="10" fill="#22345f"/>
+      <circle cx="922" cy="418" r="8" fill="none" stroke="#c9cfdd" stroke-width="3" stroke-dasharray="4 3"/>
+      <text x="944" y="425">Gaps in coverage</text>
+    </g>
+
+    <!-- return loop -->
+    <path d="M1005 494 V566 H210 V498" fill="none" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+    <rect x="228" y="546" width="758" height="40" rx="6" fill="#fbfaf7"/>
+    <text x="607" y="572" text-anchor="middle" font-size="18" fill="#5d6475" font-family="system-ui, Arial, sans-serif">Applications release, models and prompts change: rerun, repair the tests, update the spec</text>
+  </g>
+</svg>

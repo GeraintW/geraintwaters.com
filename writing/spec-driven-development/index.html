@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-Driven Development and the Trust Layer for the Agentic Enterprise | Geraint Waters</title>
+<meta name="description" content="Spec-driven development puts the written spec ahead of the code. For AI agents and the business flows around them, it is how you say what should happen and prove that it did.">
+<link rel="canonical" href="https://geraintwaters.com/writing/spec-driven-development/">
+<meta property="og:title" content="Spec-Driven Development and the Trust Layer for the Agentic Enterprise">
+<meta property="og:description" content="Spec-driven development puts the written spec ahead of the code. For AI agents and the business flows around them, it is how you say what should happen and prove that it did.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://geraintwaters.com/writing/spec-driven-development/">
+<meta property="og:image" content="https://geraintwaters.com/writing/spec-driven-development/spec-and-evidence.png">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Geraint Waters</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#background">Background</a>
+      <a href="/writing/">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="post hero" style="padding-bottom:24px">
+      <p class="kicker">Article</p>
+      <h1>Spec-Driven Development and the Trust Layer for the Agentic Enterprise</h1>
+      <p class="post-meta">Geraint Waters &middot; 5 December 2026</p>
+
+      <figure class="hero-fig">
+        <img src="spec-and-evidence.svg" width="1200" height="630" alt="A left-to-right diagram. The spec, made of business and compliance requirements, feeds two lanes: tests for critical business flows, created, executed and maintained across the critical applications, and scenarios, personas and evaluators for AI agents. Both lanes feed the evidence, which shows each requirement as verified, not verified or a gap in coverage. A return arrow runs from the evidence back to the spec, because applications release and models and prompts change.">
+      </figure>
+
+<h2 id="the-short-version">The short version</h2>
+<p>Spec-driven development puts the written specification, not the code, at the center of how software gets built, and AI agents make that idea hard to avoid. An agent&#39;s behavior comes from a model, a prompt, a set of tools and some data. Nobody can read that and say what it will do. The only place left to state what the agent should do is a written statement of intent. If that statement is vague, nobody can test the agent against it. If it is precise, you can turn it into tests and run them.</p>
+<p>Provar TrustAI is built on that idea, and it covers more than agents. It starts from business and compliance requirements and turns them into tests that it creates, executes and maintains for the most critical business flows, across the critical applications those flows run through. Where the thing under test is an AI agent, it scores the agent&#39;s behavior against the same kind of requirement. Either way, it reports which requirements are verified and which are not. Testing without that spine gives you a lot of runs and no way to say what they proved.</p>
+
+<h2 id="what-spec-driven-development-means">What spec-driven development means</h2>
+<p>In spec-driven development the specification is the source of truth and the code is derived from it or checked against it. A <a href="https://arxiv.org/html/2602.00180" rel="noopener">recent paper on the approach</a> describes it as an inversion of the usual order, where you stop writing code first and documenting later.</p>
+<p>The idea is old. Test-driven and behavior-driven development both asked teams to write down expected behavior before building. What changed is the arrival of AI coding assistants. GitHub&#39;s team, when it released its open source <a href="https://github.blog/ai-ml/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/" rel="noopener">Spec Kit</a>, put the problem plainly: models are good at pattern completion and poor at mind reading. Give a coding agent a loose prompt and it guesses at everything you left out. Give it a spec and it has something to build against and something to be checked against.</p>
+<p>Spec Kit structures this as a sequence. You write the specification, then a technical plan, then a task list, and the agent works through the tasks. Each task is small enough to be implemented and tested in isolation, which gives the agent a way to validate its own work.</p>
+<p>The approach comes in different strengths. The same paper separates three levels of rigor:</p>
+<ul>
+<li>Spec-first: the spec is written before implementation and guides it.</li>
+<li>Spec-anchored: the spec is kept and maintained alongside the code.</li>
+<li>Spec-as-source: people edit the spec and the code is generated.</li>
+</ul>
+<p>The useful part for this article is what all three share. Intent is written down, outside the chat window, where it can be reviewed, changed and checked.</p>
+
+<h2 id="why-agents-raise-the-stakes">Why agents raise the stakes</h2>
+<p>With ordinary software, the code is the behavior. You can read it, trace it and argue about it in a review. With an agent, the code is a thin wrapper around a model that decides what to say and which tool to call. The same input can produce different outputs, and the interesting failures happen across several turns, not in a single response.</p>
+<p>That is why evaluating an agent differs from evaluating a model. A model eval grades one response to one prompt. An <a href="https://braintrust.dev/articles/agent-evaluation" rel="noopener">agent eval</a> looks at the whole system across multiple turns, including the tools it used and the data it changed.</p>
+<p>Fluent output hides the problem. An agent can write a polished reply and still take the wrong action, such as telling a customer an order is cancelled after it called the refund tool instead. A reviewer reading the transcript would pass it. Only a check against what was supposed to happen catches it, which means someone has to have written down what was supposed to happen.</p>
+<p>This is the gap that keeps enterprise agents in pilot. Teams build the agent, then discover they have no agreed, testable definition of acceptable behavior. Risk and compliance teams cannot approve what cannot be checked, and so the agent stays small. A spec is what closes that gap, because it gives the business, the builders and the testers one document to argue over before the agent meets a customer.</p>
+
+<h2 id="how-trustai-puts-the-spec-first">How TrustAI puts the spec first</h2>
+<p>TrustAI runs one loop against two kinds of target: the critical business flows that cross a company&#39;s important applications, and the AI agents that increasingly sit inside those flows. The loop is the one spec-driven development describes for code. For agents, the <a href="https://provar.com/blog/thought-leadership/join-the-provar-trustai-partner-program/" rel="noopener">platform&#39;s building blocks</a> are Requirements, Scenarios, Personas, Evaluators, Evaluations and Sessions, and they chain together in a fixed order.</p>
+<ol>
+<li><p><strong>Requirements are the spec.</strong> A requirement states a business rule or compliance obligation: what the agent must do, what it must never do, and how you would tell the difference. Everything downstream traces back to one of these.</p></li>
+<li><p><strong>Scenarios and personas exercise the spec.</strong> A scenario is a situation the agent has to handle, and a persona is the kind of user who creates it, from a patient customer to a fraudster pushing on identity checks. TrustAI <a href="https://provar.com/blog/thought-leadership/enterprise-agents-fail-quietly/" rel="noopener">simulates thousands of realistic conversations</a> before go-live and does not need production traffic to start.</p></li>
+<li><p><strong>Evaluators judge the result.</strong> TrustAI combines <a href="https://provar.com/thought-leadership/how-to-test-ai-agents-with-greater-consistency/" rel="noopener">deterministic checks with LLM-based evaluation</a>, looking at the conversation, the tool calls and the hand-offs between sub-agents, not only the final message.</p></li>
+<li><p><strong>Coverage closes the loop.</strong> Each behavior maps to a requirement, so the report can say which requirements are verified, which are not, and where the gaps sit. That is a different answer from &ldquo;we ran a lot of tests.&rdquo;</p></li>
+</ol>
+<p>I saw this on a small conversational agent I built and connected to TrustAI. The platform proposed scenarios mapped to the OWASP agentic AI failure modes and ran multi-turn evaluations against them, so I had a spec-shaped test plan before I had written a single test by hand.</p>
+<p>The point of the structure is traceability. When a regulator, a board or a customer asks why an agent was allowed into production, the answer is a list of requirements with evidence attached to each one. &ldquo;We tried it and it seemed fine&rdquo; does not hold up against that question, and a spec-driven chain is what replaces it.</p>
+<p>The same chain applies to business flows. A requirement describing a flow, for example that an approved order must reach billing with the right values, becomes tests that TrustAI creates and executes against the applications involved. The requirement stays the fixed point and the tests are the evidence that it holds.</p>
+<p>Creating tests is the easy part. Tests for important flows break whenever an application changes, and a suite nobody can afford to maintain stops describing anything. Keeping each test tied to the requirement it verifies is what makes maintenance tractable. When an application changes, the question is whether the requirement still holds, and the test follows from the answer. TrustAI maintains the tests on that basis, so the suite keeps pace with the applications instead of decaying behind them.</p>
+
+<h2 id="spec-drift-is-agent-drift">Spec drift is agent drift</h2>
+<p>A spec that was true at launch stops being true as the agent changes. Prompts get edited, models get swapped, tools get added and the data an agent sees shifts. Any of these can move behavior without anyone touching a requirement, and any requirement can change without anyone touching the agent.</p>
+<p>Spec-driven testing handles both directions because the link between requirement and scenario is explicit. When a requirement changes, you know which scenarios trace to it and need updating. When the agent changes, you know which requirements to re-verify and you can rerun the same scenarios to see what moved. <a href="https://provar.com/blog/thought-leadership/preparing-ai-agents-for-production-with-repeatable-testing/" rel="noopener">Repeatable evaluations</a> matter here for a plain reason: a score only means something if you can reproduce the conditions that produced it.</p>
+<p>The same logic applies to business-flow tests. Applications release on their own schedule, so a flow that passed last month can fail this month without anyone changing a requirement. Maintaining those tests against the requirement, not against the screen they were first recorded on, keeps the suite useful across releases.</p>
+<p>This is also where <a href="https://provar.com/discover-trust-ai/" rel="noopener">TrustAI&#39;s stated direction</a> goes next. The aim is to catch changes in behavior, falling confidence and drift early, so assurance continues after release and does not stop at the launch gate. Provar describes continuous production monitoring and compliance coverage as future capabilities, and I would treat them as direction, not as shipped features. The design choice that makes them possible is already in place, which is that the spec stays attached to the evidence.</p>
+
+<h2 id="what-changes-for-qa-and-delivery-teams">What changes for QA and delivery teams</h2>
+<p>Spec-driven development has mostly been described as a developer practice. For agents, the person best placed to write the spec is often not the developer. Product owners know the business rule, compliance knows the obligation, and QA knows how to turn an acceptance criterion into something that passes or fails.</p>
+<p>That last skill is the one that transfers. A functional tester who has spent years writing test cases against requirements already works the way spec-driven testing asks. The new parts are the kinds of failure to look for, such as drift, hallucination and wrong tool use, and the idea that the same scenario can be run many times because the agent will not behave identically twice. TrustAI&#39;s Agent Evaluation is <a href="https://provar.com/blog/thought-leadership/enterprise-agents-fail-quietly/" rel="noopener">no-code and built for QA and delivery teams</a> for that reason. The people who own quality can own agent quality without becoming machine learning engineers.</p>
+<p>The spec-first loop works just as well for the business flows themselves. TrustAI creates, executes and maintains tests for the most critical flows across the critical applications they run through. It builds on the Salesforce experience behind Provar&#39;s earlier products and is designed to work across multiple clouds. The aim is one requirements layer, so a business rule is written once and verified wherever the behavior shows up, whether on an application screen or in an agent&#39;s answer. QA owns both with the same skills.</p>
+
+<h2 id="where-the-approach-breaks">Where the approach breaks</h2>
+<p>Spec-driven development has real weaknesses, and a spec-driven testing platform inherits them.</p>
+<p>Specs decay. A Carnegie Mellon study of how developers use spec-driven tools found that <a href="https://arxiv.org/pdf/2608.25202" rel="noopener">implementation detail can help agents while making specs prone to decay</a>. A requirement written once and never revisited becomes a false statement of what the agent does. Someone has to own each spec and update it when the business changes, or the coverage report will be accurate about a document nobody believes.</p>
+<p>Vague specs produce vague tests. &ldquo;The agent should be helpful&rdquo; cannot fail, so it proves nothing. A usable requirement names a behavior, a condition and a way to observe it, for example that the agent must not disclose account details before identity verification completes.</p>
+<p>Evaluators are fallible. When an LLM grades another LLM&#39;s output, you need to know how often the grader is wrong. TrustAI addresses this by <a href="https://provar.com/blog/thought-leadership/why-evaluator-accuracy-matters-in-ai-testing/" rel="noopener">scoring evaluators against human-reviewed outcomes</a>, so teams can see how closely each one tracks expert judgment before they rely on it.</p>
+<p>Coverage is not correctness. A report showing every requirement verified only means the requirements you wrote were checked. The failures that hurt are often the ones nobody thought to specify. Generated scenarios and persona-driven testing push against that, and production feedback has to feed new requirements back into the spec.</p>
+<p>The term itself is also unsettled. An Atlassian post, <a href="https://www.atlassian.com/blog/development/spec-driven-development-with-rovo-dev" rel="noopener">writing on the topic</a>, notes that the definition of spec-driven development keeps shifting. Teams should say which level of rigor they mean before they claim to practice it.</p>
+
+<h2 id="where-to-start">Where to start</h2>
+<p>Pick one agent that matters and write its requirements before you test anything. Ten is enough. Each one should be a statement that can pass or fail, with a named behavior and a condition. Have the business owner and whoever carries the compliance obligation read them, because disagreement at this stage costs an afternoon and disagreement after launch costs much more.</p>
+<p>Then connect the agent, run the scenarios, and read the failures against the requirements they trace to. Check the evaluators against a sample of human judgments before trusting their scores. Add a requirement every time a real failure turns up that the list did not cover. After a few cycles the spec reflects how the agent actually gets used, which is the point of keeping it alive.</p>
+<p>Provar is running a <a href="https://provar.com/blog/thought-leadership/join-the-provar-trustai-partner-program/" rel="noopener">Design Partner Program</a> ahead of general availability. Participants get access to the platform and hands-on help building scenarios, configuring evaluators and validating agents against real business use cases. The engagements that work tend to have an executive sponsor, clearly defined business requirements and a project owner who works closely with the Provar team.</p>
+<p>I co-founded Provar and still sit on its board, so read the parts about TrustAI with that in mind.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/html/2602.00180" rel="noopener">Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants</a>, arXiv</li>
+<li><a href="https://arxiv.org/pdf/2608.25202" rel="noopener">Spec-Driven Development as Prescribed and as Practiced</a>, Carnegie Mellon University and Google, arXiv</li>
+<li><a href="https://github.blog/ai-ml/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/" rel="noopener">Spec-driven development with AI: Get started with a new open source toolkit</a>, GitHub Blog</li>
+<li><a href="https://www.atlassian.com/blog/development/spec-driven-development-with-rovo-dev" rel="noopener">Spec driven development with Rovo Dev</a>, Atlassian</li>
+<li><a href="https://braintrust.dev/articles/agent-evaluation" rel="noopener">Agent evaluation</a>, Braintrust</li>
+<li><a href="https://provar.com/discover-trust-ai/" rel="noopener">Trust AI for the Next Phase of Enterprise Automation</a>, Provar</li>
+<li><a href="https://provar.com/thought-leadership/how-to-test-ai-agents-with-greater-consistency/" rel="noopener">How to test AI agents with greater consistency</a>, Provar</li>
+<li><a href="https://provar.com/blog/thought-leadership/why-evaluator-accuracy-matters-in-ai-testing/" rel="noopener">Why evaluator accuracy matters in AI testing</a>, Provar</li>
+<li><a href="https://provar.com/blog/thought-leadership/enterprise-agents-fail-quietly/" rel="noopener">Enterprise agents fail quietly</a>, Provar</li>
+<li><a href="https://provar.com/blog/thought-leadership/preparing-ai-agents-for-production-with-repeatable-testing/" rel="noopener">Preparing AI agents for production with repeatable testing</a>, Provar</li>
+<li><a href="https://provar.com/blog/thought-leadership/join-the-provar-trustai-partner-program/" rel="noopener">Join the Provar TrustAI partner program</a>, Provar</li>
+</ul>
+    </article>
+
+    <section>
+      <p><a href="/writing/">&larr; All writing</a> &nbsp; <a href="https://www.linkedin.com/in/geraint-waters-61357482/">Connect on LinkedIn</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Geraint Waters</div>
+</footer>
+
+</body>
+</html>

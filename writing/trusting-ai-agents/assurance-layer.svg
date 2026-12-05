@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">The assurance layer for enterprise AI agents</title>
+  <desc id="d">A stack of four layers. At the top, business requirements, policies and regulation. Below, the assurance layer, combining agent evals and spec-driven functional testing. Below that, the agent platforms: Agentforce, Copilot Studio, AWS AgentCore, Google and in-house builds. At the bottom, the business systems the agents act on.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5d6475"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="#fbfaf7"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#14213d">
+    <!-- top: requirements -->
+    <rect x="120" y="36" width="960" height="72" rx="10" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/>
+    <text x="600" y="70" text-anchor="middle" font-size="26" font-weight="700">What the business needs</text>
+    <text x="600" y="97" text-anchor="middle" font-size="19" fill="#5d6475">Requirements · policies · regulation</text>
+
+    <line x1="600" y1="112" x2="600" y2="148" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+
+    <!-- assurance layer -->
+    <rect x="120" y="152" width="960" height="214" rx="14" fill="#0f766e"/>
+    <text x="600" y="196" text-anchor="middle" font-size="34" font-weight="700" fill="#ffffff">The assurance layer</text>
+    <rect x="156" y="218" width="436" height="92" rx="10" fill="#0b5a54"/>
+    <text x="374" y="254" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Agent evals</text>
+    <text x="374" y="284" text-anchor="middle" font-size="18" fill="#d6efec">What the agent says and does</text>
+    <rect x="608" y="218" width="436" height="92" rx="10" fill="#0b5a54"/>
+    <text x="826" y="254" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Spec-driven functional testing</text>
+    <text x="826" y="284" text-anchor="middle" font-size="18" fill="#d6efec">What changes in the systems underneath</text>
+    <text x="600" y="346" text-anchor="middle" font-size="19" fill="#ffffff" letter-spacing="1.5">INDEPENDENT  ·  CROSS-PLATFORM  ·  EVIDENCE</text>
+
+    <line x1="600" y1="370" x2="600" y2="402" stroke="#5d6475" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+    <!-- platforms -->
+    <text x="120" y="426" font-size="17" fill="#5d6475" font-family="system-ui, Arial, sans-serif" letter-spacing="1.5">AGENT PLATFORMS</text>
+    <g font-size="19" text-anchor="middle">
+      <rect x="120" y="438" width="180" height="62" rx="8" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/><text x="210" y="476">Agentforce</text>
+      <rect x="312" y="438" width="180" height="62" rx="8" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/><text x="402" y="476">Copilot Studio</text>
+      <rect x="504" y="438" width="180" height="62" rx="8" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/><text x="594" y="476">AWS AgentCore</text>
+      <rect x="696" y="438" width="180" height="62" rx="8" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/><text x="786" y="476">Google</text>
+      <rect x="888" y="438" width="192" height="62" rx="8" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/><text x="984" y="476">In-house builds</text>
+    </g>
+
+    <line x1="600" y1="504" x2="600" y2="532" stroke="#5d6475" stroke-width="3" marker-end="url(#ah)"/>
+
+    <!-- systems -->
+    <rect x="120" y="536" width="960" height="66" rx="10" fill="#14213d"/>
+    <text x="600" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Business systems the agents act on</text>
+    <text x="600" y="591" text-anchor="middle" font-size="18" fill="#c9cfdd">CRM · payments · policies · customer records</text>
+  </g>
+</svg>

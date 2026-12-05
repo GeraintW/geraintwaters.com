@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">Two ways to staff an AI engagement</title>
+  <desc id="d">Two panels. On the left, a large-firm pyramid: a few senior people at the top and a wide base of recent graduates doing most of the delivery. On the right, a local senior-led team: experienced practitioners across every stage from pitch to handover.</desc>
+  <rect width="1200" height="630" fill="#fbfaf7"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#14213d">
+
+    <!-- left panel: pyramid -->
+    <rect x="48" y="40" width="540" height="550" rx="14" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/>
+    <text x="318" y="92" text-anchor="middle" font-size="30" font-weight="700">The pyramid</text>
+    <text x="318" y="124" text-anchor="middle" font-size="19" fill="#5d6475">A few senior people sell. Many juniors deliver.</text>
+
+    <polygon points="278,166 358,166 428,236 208,236" fill="#c9cfdd"/>
+    <polygon points="208,244 428,244 478,334 158,334" fill="#9aa3b8"/>
+    <polygon points="158,342 478,342 548,540 88,540" fill="#5d6475"/>
+    <text x="318" y="208" text-anchor="middle" font-size="21" font-weight="700">Partners</text>
+    <text x="318" y="296" text-anchor="middle" font-size="21" font-weight="700">Managers</text>
+    <text x="318" y="426" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Recent graduates</text>
+    <text x="318" y="458" text-anchor="middle" font-size="18" fill="#e8eaf0">Often fresh from a course</text>
+    <text x="318" y="494" text-anchor="middle" font-size="18" fill="#e8eaf0">Most of the delivery hours</text>
+
+    <!-- right panel: senior-led flat -->
+    <rect x="612" y="40" width="540" height="550" rx="14" fill="#ffffff" stroke="#e3e5ea" stroke-width="2"/>
+    <text x="882" y="92" text-anchor="middle" font-size="30" font-weight="700">Local and senior-led</text>
+    <text x="882" y="124" text-anchor="middle" font-size="19" fill="#5d6475">The person you meet is the person who builds.</text>
+
+    <rect x="652" y="166" width="460" height="74" rx="10" fill="#0f766e"/>
+    <text x="882" y="210" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Pitch and scoping</text>
+    <rect x="652" y="256" width="460" height="74" rx="10" fill="#0f766e"/>
+    <text x="882" y="300" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Architecture and evaluation</text>
+    <rect x="652" y="346" width="460" height="74" rx="10" fill="#0f766e"/>
+    <text x="882" y="390" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Delivery and go-live</text>
+    <rect x="652" y="436" width="460" height="74" rx="10" fill="#0f766e"/>
+    <text x="882" y="480" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Handover or managed service</text>
+
+    <text x="882" y="552" text-anchor="middle" font-size="19" fill="#0b5a54" font-weight="700">Experienced practitioners at every stage</text>
+  </g>
+</svg>

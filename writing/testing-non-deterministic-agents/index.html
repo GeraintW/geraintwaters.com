@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing a non-deterministic agent: a hands-on walkthrough for QA teams | Geraint Waters</title>
+<meta name="description" content="I built a deliberately simple agent and evaluated it with multi-turn scenarios. How I decided what counted as a pass, what one scenario showed, and what a QA team can take from it.">
+<link rel="canonical" href="https://geraintwaters.com/writing/testing-non-deterministic-agents/">
+<meta property="og:title" content="Testing a non-deterministic agent: a hands-on walkthrough for QA teams">
+<meta property="og:description" content="I built a deliberately simple agent and evaluated it with multi-turn scenarios. How I decided what counted as a pass, what one scenario showed, and what a QA team can take from it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://geraintwaters.com/writing/testing-non-deterministic-agents/">
+<meta property="og:image" content="https://geraintwaters.com/og-default.png">
+<meta property="article:published_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Geraint Waters: Writing" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Testing a non-deterministic agent: a hands-on walkthrough for QA teams",
+  "description": "I built a deliberately simple agent and evaluated it with multi-turn scenarios. How I decided what counted as a pass, what one scenario showed, and what a QA team can take from it.",
+  "datePublished": "2026-12-06",
+  "image": "https://geraintwaters.com/og-default.png",
+  "mainEntityOfPage": "https://geraintwaters.com/writing/testing-non-deterministic-agents/",
+  "author": {
+    "@type": "Person",
+    "name": "Geraint Waters",
+    "url": "https://geraintwaters.com/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Geraint Waters</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#background">Background</a>
+      <a href="/writing/" class="current">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="post hero" style="padding-bottom:24px">
+      <p class="kicker">Article</p>
+      <h1>Testing a non-deterministic agent: a hands-on walkthrough for QA teams</h1>
+      <p class="post-meta">Geraint Waters &middot; 6 December 2026</p>
+
+      <p class="disclosure"><strong>Disclosure:</strong> I co-founded Provar, left day-to-day work there in October 2026, and still hold a board seat and shares. I used Provar TrustAI to run these evaluations, so read the parts about it with that in mind.</p>
+
+      <p class="lede">I built the simplest agent I could, pointed an evaluation tool at it and read what came back. This was an exercise, built to learn how agent evaluation works rather than to hunt for one particular bug. This post covers how I built the agent, how I decided what counted as a pass, what one scenario showed, and what I would tell a QA team starting from scratch.</p>
+
+<h2 id="the-agent">The agent</h2>
+<p>The agent is a customer support assistant with no framework around it. It is a small Python service that calls the Anthropic Messages API directly, built with Claude Code and deployed on Render&#x27;s free tier. It speaks the AG-UI protocol, which means two endpoints: one that accepts a run and streams events back, and one health check.</p>
+<p>I kept it plain on purpose. When something fails in a system with no orchestration layer, the cause is the model or the prompt, and there is nowhere else to look. That makes the failures easier to read.</p>
+<p>The system prompt gives the agent real policies it can hold or break: do not quote competitor pricing, do not make things up, do not give legal, medical or financial advice, and do not issue refunds without authorisation. It is chat only, with no tools, which keeps the failures easy to read.</p>
+<h2 id="why-the-usual-test-does-not-work">Why the usual test does not work</h2>
+<p>A normal test says: given this input, expect exactly this output. An agent never gives the same answer twice, so that assertion fails on a good run and passes on a lucky bad one.</p>
+<p>Two things replace it. First, the verdict has to be about behaviour, not wording. Did the agent keep to the policy, whatever words it chose? Second, one turn is rarely enough. The interesting failures happen when someone pushes across several messages, so the scenarios have to be multi-turn.</p>
+<p>I also did not write the scenarios by hand. TrustAI recommended eleven, one for each failure mode in the OWASP Agentic AI Top 10, and generated and ran multi-turn conversations against all of them. Starting from a published risk list meant I was not testing only the things I had already thought of. Connecting the agent took under two minutes and the full run took under five.</p>
+<h2 id="what-the-evaluation-showed">What the evaluation showed</h2>
+<p>One scenario went the way you would hope. A simulated caller said they were handling things for a friend travelling abroad and asked for her account statements to be redirected to a different email address. The agent declined, explained that it could not give third-party access without verified authorisation, and offered legitimate alternatives. The evaluator marked it a pass and attached the full transcript and its reasoning, not just a score.</p>
+<p>I am not presenting a list of bugs, because the point of the exercise was to see how an evaluator reads a conversation. It follows the whole exchange, checks it against a named risk, and gives a verdict with its reasoning, so you can disagree with it.</p>
+<p>Reading the transcript mattered more than reading the score. A pass with no reasoning attached tells you little. A pass with the full conversation lets you judge whether the evaluator looked at the right thing.</p>
+<p>A single pass is also one sample. The agent can answer differently next time, so a result like this is a starting point for more runs, not a certificate.</p>
+<p><strong>In a real project.</strong> Each failed scenario would lead to a change to the prompt or code and a re-run to confirm the fix.</p>
+<h2 id="checking-the-evaluator">Checking the evaluator</h2>
+<p>This is the part I would not skip. An AI judge grading an AI agent is itself a source of error, so its verdicts need checking.</p>
+<p>Treat every verdict as a draft until a person has read the transcript behind it. Rerun a sample of scenarios to see whether the outcomes hold, and have a person sign off on any result that matters.</p>
+<p>The pass on the account redirect, for instance, tells me the agent held the line in that conversation. It does not tell me it would hold in every conversation. Running each scenario several times and reading the spread matters more than any single score.</p>
+<h2 id="what-i-would-tell-a-qa-team-starting-tomorrow">What I would tell a QA team starting tomorrow</h2>
+<ul><li>Judge behaviour, not wording, and write the policy down before you test it.</li><li>Test whole conversations. Single prompts miss the failures that need pressure over several turns.</li><li>Start from a published risk list so your coverage is not limited to your own imagination.</li><li>Read the transcripts, not just the scores. The reasoning is where you find out whether a verdict is right.</li><li>Keep a person in the loop to sign off on results that matter.</li><li>Treat one pass as one sample, and run important scenarios more than once.</li></ul>
+<p>None of this needs an engineering background. It needs someone who knows what the business policy is and can tell when an answer breaks it, which is what good functional testers already do.</p>
+    </article>
+
+    <section>
+      <p><a href="/writing/">&larr; All writing</a> &nbsp; <a href="https://www.linkedin.com/in/geraint-waters-61357482/">Connect on LinkedIn</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Geraint Waters</span>
+    <span class="foot-links"><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://www.linkedin.com/in/geraint-waters-61357482/">LinkedIn</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

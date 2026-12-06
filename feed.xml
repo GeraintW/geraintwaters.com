@@ -6,6 +6,13 @@
 <language>en-GB</language>
 <atom:link href="https://geraintwaters.com/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Testing a non-deterministic agent: a hands-on walkthrough for QA teams</title>
+<link>https://geraintwaters.com/writing/testing-non-deterministic-agents/</link>
+<guid>https://geraintwaters.com/writing/testing-non-deterministic-agents/</guid>
+<pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+<description>I built a deliberately simple agent and evaluated it with multi-turn scenarios. How I decided what counted as a pass, what one scenario showed, and what a QA team can take from it.</description>
+</item>
+<item>
 <title>What an experienced AI consultancy does for an enterprise, and why local beats the Big Five</title>
 <link>https://geraintwaters.com/writing/ai-consultancy-local-vs-big-five/</link>
 <guid>https://geraintwaters.com/writing/ai-consultancy-local-vs-big-five/</guid>

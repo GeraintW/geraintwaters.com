@@ -15,6 +15,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Geraint Waters: Writing" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Trusting AI Agents: Why Agent Evals and Test Automation Belong Together",
+  "description": "AI agents act on a company's behalf, and the old ways of testing cannot tell you whether they will do the right thing. The case for an independent assurance layer that pairs agent evals with spec-driven test automation.",
+  "datePublished": "2026-12-05",
+  "image": "https://geraintwaters.com/writing/trusting-ai-agents/assurance-layer.png",
+  "mainEntityOfPage": "https://geraintwaters.com/writing/trusting-ai-agents/",
+  "author": {
+    "@type": "Person",
+    "name": "Geraint Waters",
+    "url": "https://geraintwaters.com/"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -24,7 +41,7 @@
     <nav aria-label="Main">
       <a href="/#work">Work</a>
       <a href="/#background">Background</a>
-      <a href="/writing/">Writing</a>
+      <a href="/writing/" class="current">Writing</a>
       <a href="/#contact">Contact</a>
     </nav>
   </div>
@@ -40,6 +57,8 @@
       <figure class="hero-fig">
         <img src="assurance-layer.svg" width="1200" height="630" alt="A stack of four layers: business requirements at the top, then the assurance layer combining agent evals and spec-driven functional testing, then the agent platforms (Agentforce, Copilot Studio, AWS AgentCore, Google and in-house builds), then the business systems the agents act on.">
       </figure>
+
+      <p class="disclosure"><strong>Disclosure:</strong> I co-founded Provar, left day-to-day work there in October 2026, and still hold a board seat and shares. This is a Provar-led paper, not a neutral market survey.</p>
 
 <h2 id="summary">Summary</h2>
 <p>AI agents are leaving the pilot stage. They update records, issue refunds, book travel and call other systems on a company&#39;s behalf. A wrong answer from a chatbot is embarrassing. A wrong action from an agent costs money and can break a rule. Companies that deploy agents need to know, before their customers do, which kind of agent they have built.</p>
@@ -151,7 +170,10 @@
 </main>
 
 <footer>
-  <div class="wrap">&copy; 2026 Geraint Waters</div>
+  <div class="wrap">
+    <span>&copy; 2026 Geraint Waters</span>
+    <span class="foot-links"><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://www.linkedin.com/in/geraint-waters-61357482/">LinkedIn</a></span>
+  </div>
 </footer>
 
 </body>

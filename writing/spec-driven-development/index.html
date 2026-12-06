@@ -15,6 +15,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Geraint Waters: Writing" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Spec-Driven Development and the Trust Layer for the Agentic Enterprise",
+  "description": "Spec-driven development puts the written spec ahead of the code. For AI agents and the business flows around them, it is how you say what should happen and prove that it did.",
+  "datePublished": "2026-12-05",
+  "image": "https://geraintwaters.com/writing/spec-driven-development/spec-and-evidence.png",
+  "mainEntityOfPage": "https://geraintwaters.com/writing/spec-driven-development/",
+  "author": {
+    "@type": "Person",
+    "name": "Geraint Waters",
+    "url": "https://geraintwaters.com/"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -24,7 +41,7 @@
     <nav aria-label="Main">
       <a href="/#work">Work</a>
       <a href="/#background">Background</a>
-      <a href="/writing/">Writing</a>
+      <a href="/writing/" class="current">Writing</a>
       <a href="/#contact">Contact</a>
     </nav>
   </div>
@@ -40,6 +57,8 @@
       <figure class="hero-fig">
         <img src="spec-and-evidence.svg" width="1200" height="630" alt="A left-to-right diagram. The spec, made of business and compliance requirements, feeds two lanes: tests for critical business flows, created, executed and maintained across the critical applications, and scenarios, personas and evaluators for AI agents. Both lanes feed the evidence, which shows each requirement as verified, not verified or a gap in coverage. A return arrow runs from the evidence back to the spec, because applications release and models and prompts change.">
       </figure>
+
+      <p class="disclosure"><strong>Disclosure:</strong> I co-founded Provar and still sit on its board and hold shares. Provar TrustAI, discussed below, is its product.</p>
 
 <h2 id="the-short-version">The short version</h2>
 <p>Spec-driven development puts the written specification, not the code, at the center of how software gets built, and AI agents make that idea hard to avoid. An agent&#39;s behavior comes from a model, a prompt, a set of tools and some data. Nobody can read that and say what it will do. The only place left to state what the agent should do is a written statement of intent. If that statement is vague, nobody can test the agent against it. If it is precise, you can turn it into tests and run them.</p>
@@ -124,7 +143,10 @@
 </main>
 
 <footer>
-  <div class="wrap">&copy; 2026 Geraint Waters</div>
+  <div class="wrap">
+    <span>&copy; 2026 Geraint Waters</span>
+    <span class="foot-links"><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://www.linkedin.com/in/geraint-waters-61357482/">LinkedIn</a></span>
+  </div>
 </footer>
 
 </body>

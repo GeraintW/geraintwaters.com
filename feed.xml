@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Geraint Waters: Writing</title>
+<link>https://geraintwaters.com/writing/</link>
+<description>Notes on testing and trusting AI agents.</description>
+<language>en-GB</language>
+<atom:link href="https://geraintwaters.com/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>What an experienced AI consultancy does for an enterprise, and why local beats the Big Five</title>
+<link>https://geraintwaters.com/writing/ai-consultancy-local-vs-big-five/</link>
+<guid>https://geraintwaters.com/writing/ai-consultancy-local-vs-big-five/</guid>
+<pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+<description>Most enterprise AI projects fail after the demo, not in it. What an experienced AI consultancy does to close that gap, and why a senior, local partner is often a better bet than a graduate pyramid.</description>
+</item>
+<item>
+<title>Spec-Driven Development and the Trust Layer for the Agentic Enterprise</title>
+<link>https://geraintwaters.com/writing/spec-driven-development/</link>
+<guid>https://geraintwaters.com/writing/spec-driven-development/</guid>
+<pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+<description>Spec-driven development puts the written spec ahead of the code. For AI agents and the business flows around them, it is how you say what should happen and prove that it did.</description>
+</item>
+<item>
+<title>Trusting AI Agents: Why Agent Evals and Test Automation Belong Together</title>
+<link>https://geraintwaters.com/writing/trusting-ai-agents/</link>
+<guid>https://geraintwaters.com/writing/trusting-ai-agents/</guid>
+<pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+<description>AI agents act on a company's behalf, and the old ways of testing cannot tell you whether they will do the right thing. The case for an independent assurance layer that pairs agent evals with spec-driven test automation.</description>
+</item>
+</channel></rss>

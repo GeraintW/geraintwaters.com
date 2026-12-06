@@ -3,7 +3,7 @@
 Static site for GitHub Pages. No build step.
 
 ## Files
-- `index.html` home page
+- `index.html` home page (work, projects, background, writing, contact)
 - `style.css` shared styles
 - `writing/index.html` list of posts
 - `writing/<slug>/index.html` one folder per post

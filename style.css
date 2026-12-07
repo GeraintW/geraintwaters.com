@@ -124,3 +124,4 @@ section { border-top: 1px solid var(--line); }
 .disclosure { border-left-color: var(--accent); }
 a:focus-visible, .btn:focus-visible { outline-color: var(--accent); }
 footer { border-top: 1px solid var(--line); }
+.avatar { display: block; margin: 0 auto 24px; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.1); }

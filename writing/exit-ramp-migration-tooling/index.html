@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exit ramp is the new battleground in enterprise software | Geraint Waters</title>
+<meta name="description" content="Microsoft, Salesforce and ServiceNow have each built AI migration tools aimed at the others&#x27; customers, and SAP has its own. Why they are all doing it, and what the tools leave unproven.">
+<link rel="canonical" href="https://geraintwaters.com/writing/exit-ramp-migration-tooling/">
+<meta property="og:title" content="The exit ramp is the new battleground in enterprise software">
+<meta property="og:description" content="Microsoft, Salesforce and ServiceNow have each built AI migration tools aimed at the others&#x27; customers, and SAP has its own. Why they are all doing it, and what the tools leave unproven.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://geraintwaters.com/writing/exit-ramp-migration-tooling/">
+<meta property="og:image" content="https://geraintwaters.com/og-default.png">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Geraint Waters: Writing" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The exit ramp is the new battleground in enterprise software",
+  "description": "Microsoft, Salesforce and ServiceNow have each built AI migration tools aimed at the others' customers, and SAP has its own. Why they are all doing it, and what the tools leave unproven.",
+  "datePublished": "2026-12-07",
+  "image": "https://geraintwaters.com/og-default.png",
+  "mainEntityOfPage": "https://geraintwaters.com/writing/exit-ramp-migration-tooling/",
+  "author": {
+    "@type": "Person",
+    "name": "Geraint Waters",
+    "url": "https://geraintwaters.com/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Geraint Waters</a>
+    <nav aria-label="Main">
+      <a href="/#background">Background</a>
+      <a href="/#work">Work</a>
+      <a href="/writing/" class="current">Writing</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="post hero" style="padding-bottom:24px">
+      <p class="kicker">Article</p>
+      <h1>The exit ramp is the new battleground in enterprise software</h1>
+      <p class="post-meta">Geraint Waters &middot; 7 December 2026</p>
+
+      <p class="disclosure"><strong>Disclosure:</strong> I co-founded Provar and still hold a board seat and shares. Provar makes TrustAI, which I mention near the end. I am also a non-executive board member and investor at Mint Consulting, a Salesforce systems integrator, so this is a subject close to its work. Weigh my view accordingly.</p>
+
+      <p class="lede">I was at the Microsoft Community Conference in London today, and one slide stood out. Microsoft&#x27;s Salesforce migration tooling for Dynamics 365 is now generally available. It covers discovery, mapping, deployment and data migration, all as a product.</p>
+
+<p>It is not only Microsoft. Salesforce has announced Maestro, which it calls a migration factory and which starts with customers of ServiceNow. ServiceNow has its own tool aimed at Salesforce customers. Lock-in used to be the moat. Now each vendor is building a bridge into the others' customer bases.</p>
+
+<h2 id="who-has-built-what">Who has built what</h2>
+<p>I checked the vendors' own announcements and the trade coverage. This is where things stand on 7 December 2026.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Vendor and tool</th><th>Aimed at</th><th>Status</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><a href="https://erp.today/microsoft-brings-dynamics-365-activate-to-erp-in-private-preview/" rel="noopener">Microsoft Dynamics 365 Activate</a></td><td>Salesforce CRM customers. ERP is next, with SAP ECC as the first source.</td><td>The Salesforce CRM path became generally available at Ignite in November. The ERP version is in private preview.</td><td>Analyses the Salesforce estate, recommends what to migrate or redesign, then runs the migration with guardrails. ERP Today reports more than seven billion records processed in early engagements.</td></tr>
+<tr><td><a href="https://www.calcalistech.com/ctechnews/article/c1t7gvzew" rel="noopener">Salesforce Maestro</a></td><td>ServiceNow customers first. Microsoft, Oracle and SAP customers are expected to follow.</td><td>Announced on the third-quarter earnings call in early December. More than 1,000 customers are in the beta, and general availability is expected early next year.</td><td>Draws on more than 40 Salesforce products to move customers onto Salesforce applications, agents and Data 360. It is built on the MeshMesh acquisition.</td></tr>
+<tr><td><a href="https://futurumgroup.com/insights/can-servicenows-autonomous-crm-engine-break-salesforce-lock-in/" rel="noopener">ServiceNow Autonomous CRM Engine</a></td><td>Salesforce customers first. Other CRMs are planned, with no timeline.</td><td>Launched on 12 November 2026 in controlled availability, with more capabilities planned for 2027. No pricing published.</td><td>Four stages: discover how the current CRM is used, design a future state, build it on ServiceNow, then monitor for drift. ServiceNow also lists a separate <a href="https://store.servicenow.com/store/app/7f97b9b6c3b5be10ef46d0af05013169" rel="noopener">Salesforce CRM Migration app</a> for data and lead-to-cash migration.</td></tr>
+<tr><td><a href="https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/" rel="noopener">SAP migration and modernisation assistants</a></td><td>SAP's own customers moving to SAP Cloud ERP and RISE with SAP.</td><td>Four assistants with early adopter customers and three more planned.</td><td>Data quality analysis, test management, custom code assessment and business configuration.</td></tr>
+</tbody></table></div>
+<p>The SAP row is different in kind. Its assistants are for SAP's own base moving to its cloud ERP, and I found nothing to suggest they are meant for other vendors' customers. SAP is a target rather than an attacker here, since Microsoft's ERP preview starts from SAP ECC. I did not check Oracle.</p>
+
+<h2 id="why-they-are-all-doing-it">Why they are all doing it</h2>
+<p>No vendor has explained this directly, so what follows is my reading. I think four things are happening at once.</p>
+<p><strong>Switching cost was a services bill, and AI is turning it into software.</strong> Moving off a CRM or ERP has meant paying people to discover what you run, map it to the new system, rebuild the logic and move the data. That work is a large part of what kept customers where they were. Futurum's analysis of the ServiceNow tool argues that switching cost, not satisfaction, is the main thing holding enterprises on Salesforce, and that the discovery and rebuild work integrators bill for is exactly what the tool automates. When an agent can read an estate through its metadata and generate the configuration, the cost moves from a services invoice to a product feature, and the vendor that owns the product controls it.</p>
+<p><strong>A rival's installed base is a ready-made market.</strong> Salesforce reported 13% revenue growth for the quarter and guided below analyst expectations for the next, on the same call where it unveiled Maestro. Customers of a rival have already bought the category, integrated it and trained their people. They need no convincing that it is worth paying for. They only need a cheaper way across.</p>
+<p><strong>Building the bridge first is also a defence.</strong> Every one of these vendors is someone else's target. Maestro starts with ServiceNow customers while ServiceNow aims at Salesforce, and Microsoft's tooling now reaches into CRM and ERP. A vendor cannot stop customers leaving, but it can make sure it is also the one receiving them. Benioff put it plainly: <q>We're starting with migrations from ServiceNow.</q></p>
+<p><strong>The destination is an agent platform.</strong> Salesforce describes Maestro as moving customers onto its applications, agents and Data 360. Microsoft says partners can use Activate to decide what to keep, simplify or redesign around AI and agents. ServiceNow's engine designs a future state on its own best practices rather than copying the old set-up. These are not lift-and-shift moves. They are re-platforming exercises that land customers on an agent-ready foundation, which also makes them a sales channel for each vendor's AI products.</p>
+<p>One caution on all of this. Bridges are being built faster than customers are crossing them. Futurum puts Salesforce's replacement rate at 4.8% in October 2026, and 84% of Sales Cloud users in its survey say it does what they expect. An analyst quoted by CIO.com makes the same point about Microsoft: lower friction does not guarantee a switch. The tools make moving possible. They do not make it attractive.</p>
+
+<h2 id="what-the-tools-do-not-prove">What the tools do not prove</h2>
+<p>These tools are good at moving data and generating configuration. They do not show that the business behaves the same afterwards. Microsoft's own <a href="https://microsoftpartners.microsoft.com/abs/d365-partner-tools/" rel="noopener">partner page</a> lists migrated data, recommendations and execution results as outputs, plus context for testing and deployment, which treats testing as a later step for someone else. Gartner's first take is titled <q>Dynamics 365 Activate Aims to Shift CRM Migration Work, Not Eliminate it</q>. Futurum adds that data migration, user adoption and integrations still need human work.</p>
+<p>There is a second issue. When AI rebuilds logic instead of copying it, the new version is a translation of the old one. Work4Flow's ServiceNow migration programme, for example, interprets the intent behind Flows, Apex triggers, validation rules and approvals and rebuilds that logic. Translation is where behaviour drifts. A rule fires in a different order, an approval is routed to a different person, or an integration sends a field in a different format. "Migrated successfully" means the records arrived. It does not mean the discount approval still works.</p>
+<p>SAP is the one vendor in this group that has put testing inside its toolchain. Its Test Management Assistant helps define scope, generate test cases and find test data, then passes the cases to SAP Test Automation by Tricentis. That suggests testing is being treated as part of the migration product rather than an afterthought. I could not find the same for Maestro, Activate or the ServiceNow engine, though Maestro's detail is thin because it is still in beta.</p>
+
+<h2 id="what-i-would-do-before-a-move">What I would do before a move</h2>
+<ol>
+<li>Write down what the business needs the system to do, as requirements a person can check, before any tool touches the data.</li>
+<li>Turn those requirements into tests for the critical flows, including the integrations, not just the screens.</li>
+<li>Run the tests on the source system and keep the results.</li>
+<li>Run the same tests on the target after each migration wave.</li>
+<li>Review every difference with someone who knows the business rule, and decide whether it is a defect or an intended change.</li>
+<li>Keep the evidence, because someone will ask for it later.</li>
+</ol>
+<p>Any testing approach can do this if it starts from the requirements rather than from the old system's screens. I am biased, because Provar's TrustAI is built on this spec-first idea, and it is in a design partner programme ahead of general availability. The point stands without any product. Running the same regression before and after is the cheapest way to turn "we think it works" into evidence.</p>
+<p>Are you seeing more customers evaluate a move, and what are they asking for before they commit? I would like to hear. <a href="/#contact">Get in touch</a>.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://erp.today/microsoft-brings-dynamics-365-activate-to-erp-in-private-preview/" rel="noopener">ERP Today: Dynamics 365 Activate reaches ERP in private preview</a>, on general availability of the Salesforce CRM path at Ignite.</li>
+<li><a href="https://theregister.com/software/2026/09/10/microsoft-goes-after-salesforce-and-erp-users-with-ai-powered-converter/5295428" rel="noopener">The Register: Microsoft goes after Salesforce and ERP users</a> and <a href="https://www.cio.com/article/4220712/microsoft-targets-salesforce-customers-with-ai-powered-dynamics-365-migration-tool.html" rel="noopener">CIO.com: Microsoft targets Salesforce customers</a>, on the September preview.</li>
+<li><a href="https://microsoftpartners.microsoft.com/abs/d365-partner-tools/" rel="noopener">Microsoft: Dynamics 365 partner tools</a>.</li>
+<li><a href="https://www.gartner.com/en/documents/8371449" rel="noopener">Gartner First Take on Dynamics 365 Activate</a>, title only, as the full text is behind a paywall.</li>
+<li><a href="https://www.calcalistech.com/ctechnews/article/c1t7gvzew" rel="noopener">CTech by Calcalist: Salesforce and ServiceNow are building AI tools to steal each other's customers</a>, on Maestro, the earnings call and ServiceNow's engine.</li>
+<li><a href="https://futurumgroup.com/insights/can-servicenows-autonomous-crm-engine-break-salesforce-lock-in/" rel="noopener">Futurum: Can ServiceNow's Autonomous CRM Engine break Salesforce lock-in?</a>, for the survey figures and analysis.</li>
+<li><a href="https://www.techzine.eu/news/applications/145786/servicenow-aims-to-reduce-crm-migrations-to-weeks-using-ai/" rel="noopener">Techzine: ServiceNow aims to reduce CRM migrations to weeks</a> and <a href="https://letsdatascience.com/news/servicenow-launches-ai-engine-to-speed-crm-migrations-from-s-cfcbfc87" rel="noopener">Let's Data Science: ServiceNow launches AI engine</a>.</li>
+<li><a href="https://www.webull.com/news/15713735873528832" rel="noopener">Work4Flow press release</a>, on a Salesforce to ServiceNow migration programme.</li>
+<li><a href="https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/" rel="noopener">SAP News: migration and modernisation assistants</a>.</li>
+</ul>
+
+    </article>
+
+    <section>
+      <p><a href="/writing/">&larr; All writing</a> &nbsp; <a href="https://www.linkedin.com/in/geraint-waters-61357482/">Connect on LinkedIn</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Geraint Waters</span>
+    <span class="foot-links"><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://www.linkedin.com/in/geraint-waters-61357482/">LinkedIn</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

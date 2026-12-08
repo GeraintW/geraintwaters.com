@@ -140,3 +140,8 @@ ul.plain li { margin-bottom: 10px; }
 .about-gallery img { height: 280px; width: auto; max-width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); }
 .about-gallery figcaption { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-top: 6px; }
 @media (max-width: 560px) { .about-intro { flex-direction: column; align-items: flex-start; gap: 20px; } }
+.certs { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start; }
+.cert { margin: 0; display: flex; align-items: center; gap: 16px; }
+.cert img { width: 112px; height: 112px; object-fit: contain; flex: none; }
+.cert figcaption { font-family: var(--sans); font-size: 15px; color: var(--muted); line-height: 1.4; max-width: 190px; }
+.cert figcaption strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }

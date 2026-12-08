@@ -125,3 +125,7 @@ section { border-top: 1px solid var(--line); }
 a:focus-visible, .btn:focus-visible { outline-color: var(--accent); }
 footer { border-top: 1px solid var(--line); }
 .avatar { display: block; margin: 0 auto 24px; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.1); }
+.summary { border: 1px solid var(--line-strong); background: var(--card); border-radius: 18px; padding: 18px 22px 6px; margin: 0 0 24px; }
+.summary p { margin: 0 0 10px; }
+.summary ul { margin: 0 0 12px; padding-left: 20px; }
+.summary li { margin-bottom: 8px; }

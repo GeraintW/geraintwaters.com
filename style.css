@@ -135,8 +135,8 @@ footer { border-top: 1px solid var(--line); }
 .about-photo { width: 192px; height: 192px; flex: none; object-fit: cover; border-radius: 20px; border: 2px solid rgba(255,255,255,.1); }
 ul.plain { padding-left: 22px; margin: 0 0 16px; }
 ul.plain li { margin-bottom: 10px; }
-.about-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 320px)); gap: 14px; margin: 20px 0 0; }
+.about-gallery { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0 0; align-items: flex-end; }
 .about-gallery figure { margin: 0; }
-.about-gallery img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
+.about-gallery img { height: 280px; width: auto; max-width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); }
 .about-gallery figcaption { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-top: 6px; }
 @media (max-width: 560px) { .about-intro { flex-direction: column; align-items: flex-start; gap: 20px; } }

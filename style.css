@@ -129,3 +129,14 @@ footer { border-top: 1px solid var(--line); }
 .summary p { margin: 0 0 10px; }
 .summary ul { margin: 0 0 12px; padding-left: 20px; }
 .summary li { margin-bottom: 8px; }
+
+/* about page */
+.about-intro { display: flex; align-items: center; gap: 32px; }
+.about-photo { width: 192px; height: 192px; flex: none; object-fit: cover; border-radius: 50%; border: 2px solid rgba(255,255,255,.1); }
+ul.plain { padding-left: 22px; margin: 0 0 16px; }
+ul.plain li { margin-bottom: 10px; }
+.about-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0 0; }
+.about-gallery figure { margin: 0; }
+.about-gallery img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
+.about-gallery figcaption { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 560px) { .about-intro { flex-direction: column; align-items: flex-start; gap: 20px; } }

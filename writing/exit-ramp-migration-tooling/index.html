@@ -58,59 +58,51 @@
     <article class="post hero" style="padding-bottom:24px">
       <p class="kicker">Article</p>
       <h1>Switching enterprise platforms is getting cheaper. Proving it still works isn't.</h1>
-      <p class="post-meta">Geraint Waters &middot; 7 December 2026, updated 8 December</p>
+      <p class="post-meta">Geraint Waters &middot; 7 December 2026, updated 16 December &middot; 5 min read</p>
 
-      <div class="summary">
-<p><strong>In short</strong></p>
-<ul>
-<li><strong>What happened:</strong> Microsoft, Salesforce and ServiceNow have each launched AI tools that read a rival's customer estate and migrate it. SAP has a version for its own base.</li>
-<li><strong>Why it matters:</strong> the services bill that kept customers in place is turning into software. Moving gets cheaper, and staying gets harder to defend at renewal.</li>
-<li><strong>What to do:</strong> use the credible exit in renewal talks, and before any move, prove the business behaves the same afterwards. The tools do not do that for you.</li>
-</ul>
-<p class="note">For CIOs, heads of CRM or ERP and QA leads with Salesforce, ServiceNow, SAP or Dynamics 365 in their estate.</p>
-</div>
+<p class="disclosure"><strong>Disclosure:</strong> I co-founded Provar, a test automation company, and keep a board seat and shares. I am also a non-executive board member of Mint Consulting, a Salesforce integrator whose work these tools affect. One Provar product gets a single sentence near the end.</p>
 
-<p class="disclosure"><strong>Disclosure:</strong> I co-founded Provar, a test automation company, and keep a board seat and shares. I am also a non-executive board member of Mint Consulting, a Salesforce integrator whose work these tools affect. I mention one Provar product, in one sentence near the end. Weigh my view accordingly.</p>
+<p class="lede">Microsoft&#39;s Salesforce migration tooling for Dynamics 365 went generally available in November. Within weeks, Salesforce and ServiceNow had announced tools aimed at each other&#39;s customers. Lock-in used to be the moat. Now each vendor is selling a way out of the others&#39;.</p>
 
-<p class="lede">Microsoft's Salesforce migration tooling for Dynamics 365 reached general availability in November. Within weeks Salesforce and ServiceNow had announced tools aimed at each other's customers. Lock-in used to be the moat. Now each vendor is selling the way out of the others'.</p>
+<p class="note">Written for CIOs, heads of CRM or ERP, and QA leads with Salesforce, ServiceNow, SAP or Dynamics 365 in their estate.</p>
 
 <h2 id="where-each-vendor-stands">Where each vendor stands</h2>
-<p>This is the position on 8 December 2026, from the vendors' own announcements and trade coverage.</p>
+<p>As of 8 December 2026, from the vendors&#39; own announcements and trade coverage:</p>
 <ul>
-<li><a href="https://erp.today/microsoft-brings-dynamics-365-activate-to-erp-in-private-preview/" rel="noopener"><strong>Microsoft Dynamics 365 Activate.</strong></a> The Salesforce CRM path has been generally available since Ignite. An ERP version is in private preview, with SAP ECC as the first source. Microsoft's early-customer figure is more than seven billion records processed.</li>
-<li><a href="https://www.calcalistech.com/ctechnews/article/c1t7gvzew" rel="noopener"><strong>Salesforce Maestro.</strong></a> Aimed first at ServiceNow customers, with other platforms expected to follow. Announced on the third-quarter earnings call, built on MeshMesh technology, and still in beta, with general availability expected early next year.</li>
-<li><a href="https://futurumgroup.com/insights/can-servicenows-autonomous-crm-engine-break-salesforce-lock-in/" rel="noopener"><strong>ServiceNow Autonomous CRM Engine.</strong></a> Aimed first at Salesforce customers. In controlled availability since 12 November, with more planned for 2027 and no pricing published. ServiceNow claims weeks rather than months.</li>
-<li><a href="https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/" rel="noopener"><strong>SAP migration assistants.</strong></a> A different case. They help SAP's own customers move to its cloud ERP, and I found nothing to suggest they target other vendors' customers. SAP is a target here, since Microsoft's ERP preview starts from SAP ECC.</li>
+<li><a href="https://erp.today/microsoft-brings-dynamics-365-activate-to-erp-in-private-preview/" rel="noopener"><strong>Microsoft Dynamics 365 Activate.</strong></a> The Salesforce CRM path has been generally available since Ignite. An ERP version is in private preview, starting with SAP ECC. Microsoft says early customers have processed more than seven billion records.</li>
+<li><a href="https://www.calcalistech.com/ctechnews/article/c1t7gvzew" rel="noopener"><strong>Salesforce Maestro.</strong></a> Aimed first at ServiceNow customers, with other platforms to follow. Announced on the third-quarter earnings call, built on MeshMesh technology, and in beta with general availability expected early next year.</li>
+<li><a href="https://futurumgroup.com/insights/can-servicenows-autonomous-crm-engine-break-salesforce-lock-in/" rel="noopener"><strong>ServiceNow Autonomous CRM Engine.</strong></a> Aimed first at Salesforce customers. In controlled availability since 12 November, with more planned for 2027 and no published pricing. ServiceNow claims weeks rather than months.</li>
+<li><a href="https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/" rel="noopener"><strong>SAP migration assistants.</strong></a> A different case. They move SAP&#39;s own customers to its cloud ERP, and I found nothing suggesting they target anyone else&#39;s. SAP is more the target here, since Microsoft&#39;s ERP preview starts from SAP ECC.</li>
 </ul>
 
-<h2 id="what-the-tools-do-not-prove">What the tools do not prove</h2>
-<p>These tools are built to move data and generate configuration. None of the vendors has shown that the business behaves the same afterwards. The speed and volume figures are the vendors' own, from early engagements, and I found no independent results at scale. Microsoft's <a href="https://microsoftpartners.microsoft.com/abs/d365-partner-tools/" rel="noopener">partner page</a> lists migrated data, recommendations and execution results as outputs, with testing left as a later step. Gartner's first take is titled <em>Dynamics 365 Activate Aims to Shift CRM Migration Work, Not Eliminate it</em>.</p>
-<p>There is a second issue. When AI rebuilds logic instead of copying it, the new version is a translation of the old one. Work4Flow's ServiceNow programme, for example, <a href="https://www.webull.com/news/15713735873528832" rel="noopener">interprets the intent</a> behind Flows, Apex triggers and approvals and rebuilds it. Translation is where behaviour drifts: a rule fires in a different order, an approval goes to a different person, an integration sends a field in a different format. "Migrated successfully" means the records arrived. It does not mean the discount approval still works.</p>
-<p>SAP is the exception. Its Test Management Assistant defines scope, generates test cases and hands them to SAP Test Automation by Tricentis, so testing is part of the product. I could not find the same for Activate, Maestro or the ServiceNow engine, though Maestro's detail is thin while it is in beta.</p>
+<h2 id="what-the-tools-do-not-prove">What the tools don&#39;t prove</h2>
+<p>These tools move data and generate configuration. None of the vendors has shown that the business behaves the same afterwards, and the speed and volume figures come from their own early engagements. I found no independent results at scale. Microsoft&#39;s <a href="https://microsoftpartners.microsoft.com/abs/d365-partner-tools/" rel="noopener">partner page</a> lists migrated data, recommendations and execution results as outputs, and leaves testing for later. Gartner&#39;s first take is titled <em>Dynamics 365 Activate Aims to Shift CRM Migration Work, Not Eliminate it</em>.</p>
+<p>There&#39;s a subtler problem too. When AI rebuilds logic instead of copying it, what you get is a translation. Work4Flow&#39;s ServiceNow programme, for example, <a href="https://www.webull.com/news/15713735873528832" rel="noopener">interprets the intent</a> behind Flows, Apex triggers and approvals and rebuilds it. Translation is where behaviour drifts: a rule fires in a different order, an approval goes to someone else, an integration sends a field in a new format. &ldquo;Migrated successfully&rdquo; means the records arrived. It doesn&#39;t mean the discount approval still works.</p>
+<p>SAP is the exception. Its Test Management Assistant scopes the work, generates test cases and hands them to SAP Test Automation by Tricentis. I couldn&#39;t find anything similar for Activate, Maestro or the ServiceNow engine, though Maestro is still in beta and the detail is thin.</p>
 
 <h2 id="what-this-means-at-renewal">What this means at renewal</h2>
-<p>A credible, cheaper exit changes a negotiation even if you never take it. Futurum's survey found 68% of respondents agree Salesforce Sales Cloud is hard to replace, against 40% for ServiceNow CRM and 36% for HubSpot. Futurum reads that as switching cost, more than satisfaction, holding customers in place. If these tools shrink that cost, the incumbent has less to rely on.</p>
-<p>The tools are new, and I have seen no pricing for any of them. So treat them as a negotiating exhibit, not a plan. If a renewal is within twelve months, ask a rival what a discovery exercise on your estate would show. The map of what you actually run is useful whatever you decide.</p>
+<p>A cheaper, believable exit changes a negotiation even if you never use it. In Futurum&#39;s survey, 68% of respondents agreed Salesforce Sales Cloud is hard to replace, against 40% for ServiceNow CRM and 36% for HubSpot. Futurum reads that as switching cost, more than satisfaction, keeping customers where they are. Shrink the switching cost and the incumbent has less to lean on.</p>
+<p>None of these tools has public pricing yet, so treat them as a bargaining chip rather than a plan. If your renewal is within twelve months, ask a rival what a discovery exercise on your estate would show. A map of what you actually run is worth having whatever you decide.</p>
 
-<h2 id="why-they-are-all-doing-it">Why they are all doing it</h2>
-<p>No vendor has explained this directly, so this is my reading.</p>
-<p><strong>Switching cost was a services bill, and AI is turning it into software.</strong> Discovery, mapping, rebuilding logic and moving data kept customers where they were. When an agent can read an estate through its metadata and generate the configuration, that cost becomes a product feature, controlled by the vendor that owns the product.</p>
-<p><strong>A rival's customers are a ready-made market, and the bridge is also a defence.</strong> They have already bought the category and trained their people. Every vendor here is also someone else's target, so each wants to be on the receiving end of any move.</p>
-<p><strong>The destination is an agent platform.</strong> Salesforce talks about moving customers onto its applications, agents and Data 360, and Microsoft about redesigning around AI and agents. These are re-platforming moves that double as a sales channel for each vendor's AI products.</p>
-<p>One caution. Bridges are being built faster than customers are crossing them. The tools make moving possible. They do not make it attractive.</p>
+<h2 id="why-they-are-all-doing-it">Why they&#39;re all doing it</h2>
+<p>No vendor has said this outright, so this is my reading.</p>
+<p>Switching cost used to be a services bill: discovery, mapping, rebuilding logic and moving data. Once an agent can read an estate through its metadata and generate the configuration, that cost turns into a product feature, controlled by whoever owns the product.</p>
+<p>A rival&#39;s customers are also an easy market. They&#39;ve already bought the category and trained their staff. And because every vendor here is someone else&#39;s target, each one wants to be on the receiving end of any move.</p>
+<p>The destination is an agent platform. Salesforce talks about moving customers onto its applications, agents and Data 360, and Microsoft about redesigning around AI and agents. The migrations double as a sales channel for each vendor&#39;s AI products.</p>
+<p>Still, the bridges are going up faster than customers are crossing them. The tools make moving possible. They don&#39;t make it attractive.</p>
 
-<h2 id="what-i-would-do-before-a-move">What I would do before a move</h2>
-<p>Customers find a broken approval or a misrouted order before any migration report does. The cheapest protection is to run the same checks before and after.</p>
+<h2 id="what-i-would-do-before-a-move">What I&#39;d do before a move</h2>
+<p>Customers will find a broken approval or a misrouted order before any migration report does. The cheapest protection is to run the same checks before and after.</p>
 <ol>
 <li>Write down what the business needs the system to do, as requirements a person can check, before any tool touches the data.</li>
-<li>Turn those into tests for the critical flows, including the integrations, not just the screens.</li>
+<li>Turn those into tests for the critical flows, integrations included, not just the screens.</li>
 <li>Run them on the source system and keep the results.</li>
 <li>Run the same tests on the target after each migration wave.</li>
-<li>Review every difference with someone who knows the business rule, and decide whether it is a defect or an intended change.</li>
-<li>Keep the evidence, because someone will ask for it later.</li>
+<li>Go through every difference with someone who knows the business rule, and decide whether it&#39;s a defect or an intended change.</li>
+<li>Keep the evidence. Someone will ask for it later.</li>
 </ol>
-<p>Any approach works if it starts from requirements rather than from the old system's screens. Provar's TrustAI is built on that idea and is in a design partner programme ahead of general availability, but nothing above depends on it.</p>
-<p><strong>My recommendation:</strong> if a renewal is coming, get a rival's discovery view of your estate. If a move is on the table, settle your test evidence first. If you cannot say today what your critical flows should do, that is the first job, whichever tool you choose. If you are weighing a move and want to talk through the testing side, <a href="/#contact">get in touch</a>.</p>
+<p>Any approach works if it starts from requirements rather than the old system&#39;s screens. Provar&#39;s TrustAI is built on that idea and is in a design partner programme ahead of general availability, but nothing above depends on it.</p>
+<p>If a renewal is coming, get a rival&#39;s discovery view of your estate. If a move is on the table, sort out your test evidence first. And if you can&#39;t say today what your critical flows should do, start there, whichever tool you pick. If you&#39;re weighing a move and want to talk through the testing side, <a href="/#contact">get in touch</a>.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
@@ -127,7 +119,7 @@
     </article>
 
     <section>
-      <p><a href="/writing/">&larr; All writing</a> &nbsp; <a href="https://www.linkedin.com/in/geraint-waters-61357482/">Connect on LinkedIn</a></p>
+      <p><a href="/writing/">&larr; All writing</a> &nbsp; <a href="https://www.linkedin.com/in/geraint-waters-61357482/">Connect on LinkedIn</a> &nbsp; <a href="https://github.com/GeraintW">GitHub</a></p>
     </section>
   </div>
 </main>
@@ -135,7 +127,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Geraint Waters</span>
-    <span class="foot-links"><a href="/about/">About</a><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://www.linkedin.com/in/geraint-waters-61357482/">LinkedIn</a></span>
+    <span class="foot-links"><a href="/about/">About</a><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://www.linkedin.com/in/geraint-waters-61357482/">LinkedIn</a><a href="https://github.com/GeraintW">GitHub</a></span>
   </div>
 </footer>
 

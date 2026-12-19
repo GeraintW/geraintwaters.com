@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>The Collected Works</title>
+<style>
+  :root { --bg:#14110f; --ink:#f4efe8; --muted:#b9afa3; --line:rgba(255,255,255,.12); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:18px/1.6 Georgia, "Times New Roman", serif; -webkit-font-smoothing:antialiased; }
+  .intro { min-height:92vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:48px 24px; }
+  .intro .kicker { font:13px/1 system-ui, sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 20px; }
+  .intro h1 { font-size:clamp(36px,9vw,72px); line-height:1.08; font-weight:400; margin:0 0 24px; letter-spacing:-.01em; }
+  .intro p { max-width:34ch; color:var(--muted); margin:0 0 36px; }
+  .intro a { font:14px/1 system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
+    text-decoration:none; border:1px solid var(--line); padding:14px 22px; border-radius:999px; }
+  .intro a:hover { background:rgba(255,255,255,.06); }
+  main { max-width:1100px; margin:0 auto; padding:0 16px 96px; }
+  figure { margin:0 0 96px; }
+  figure button { all:unset; display:block; width:100%; cursor:zoom-in; }
+  figure img { display:block; width:100%; height:auto; background:#222; box-shadow:0 18px 60px rgba(0,0,0,.5); }
+  figcaption { margin-top:18px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  figcaption .title { font-size:22px; }
+  figcaption .meta { font:14px/1.6 system-ui, sans-serif; color:var(--muted); letter-spacing:.04em; }
+  figcaption .note { flex-basis:100%; color:var(--muted); font-style:italic; margin:4px 0 0; }
+  .lightbox { position:fixed; inset:0; background:rgba(10,8,7,.96); display:none; align-items:center; justify-content:center; z-index:10; cursor:zoom-out; padding:12px; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
+  footer { text-align:center; color:var(--muted); padding:0 24px 96px; font-style:italic; }
+</style>
+</head>
+<body>
+
+<section class="intro">
+  <p class="kicker">Merry Christmas</p>
+  <h1>The Collected Works</h1>
+  <p>Some of the things you have made over the years, all in one place.</p>
+  <a href="#works">Come in</a>
+</section>
+
+<main id="works">
+
+  <figure>
+    <button type="button" data-full="img/london-sunset.jpg" aria-label="View London at sunset full screen">
+      <img src="img/london-sunset-sm.jpg" srcset="img/london-sunset-sm.jpg 900w, img/london-sunset.jpg 2000w" sizes="(min-width:1100px) 1068px, 100vw" alt="London skyline at sunset: Big Ben, the Houses of Parliament and the London Eye in black marker against an orange, pink and blue pastel sky" width="900" height="620" loading="lazy">
+    </button>
+    <figcaption>
+      <span class="title">London at sunset</span>
+      <span class="meta">Marker and pastel</span>
+    </figcaption>
+  </figure>
+
+</main>
+
+<footer>With love, from all of us.</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-label="Full size picture"><img alt=""></div>
+<script>
+  (function () {
+    var lb = document.getElementById('lb'), big = lb.querySelector('img');
+    document.querySelectorAll('figure button').forEach(function (b) {
+      b.addEventListener('click', function () { big.src = b.dataset.full; big.alt = b.querySelector('img').alt; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+  })();
+</script>
+</body>
+</html>

@@ -1011,6 +1011,24 @@ function draw3d(){
     if(!S.win.none)trim([S.win.x,L],[S.win.x+S.win.w,L],sill,wtop,Math.max(5,S.win.ledge||5));
     else if(S.outline){const o=S.outline;for(const k of [2,3,4])trim(o[k],o[k+1],sill,wtop,5);}
     for(const w of (S.wsegs||[]))trim(w.a,w.b,w.sill,w.top,5,true);}
+  // French doors with side lights and a top light (ground floor), from the garden-door photo
+  if(S.wsegs&&S.wsegs.length&&!/^Bedroom/.test(S.name||'')){
+    for(const w of S.wsegs){
+      const z0=w.a[1],l=w.b[1]-w.a[1],H=w.top,TR=Math.round(H*.85),SL=Math.round(l*.17),FR=5,GB=3,WH='#ffffff',ln='rgba(0,0,0,.28)';
+      const P=(t,y,d)=>[d,y,z0+t];
+      const Q=(t0,t1,y0,y1,d,col,b)=>quad([P(t0,y0,d),P(t1,y0,d),P(t1,y1,d),P(t0,y1,d)],col,{stroke:ln,bias:b});
+      Q(0,l,0,H,.3,'#cfe8f7',7e4);
+      // outer frame, top-light bar, mullions, centre stile
+      Q(-FR,0,0,H+FR,1.2,WH,5e4);Q(l,l+FR,0,H+FR,1.2,WH,5e4);Q(-FR,l+FR,H,H+FR,1.2,WH,5e4);
+      Q(-FR,l+FR,TR-2,TR+3,1.2,WH,5e4);Q(0,l,0,4,1.2,WH,5e4);
+      Q(SL-2,SL+2,0,TR,1.2,WH,5e4);Q(l-SL-2,l-SL+2,0,TR,1.2,WH,5e4);Q(l/2-3,l/2+3,0,TR,1.6,WH,4.9e4);
+      Q(l/2-2,l/2+2,TR,H,1.2,WH,5e4);
+      // glazing bars across the lower panes, about every 24 cm
+      for(let y=24;y<TR-10;y+=24){Q(0,l,y-1.2,y+1.2,.9,WH,5.1e4);}
+      // handle on the right-hand leaf
+      Q(l/2+6,l/2+16,100,102,2.4,'#e8e6e0',4e4);
+      // 9 cm architrave round the outside
+      Q(-FR-9,-FR,0,H+FR+9,.7,WH,6e4);Q(l+FR,l+FR+9,0,H+FR+9,.7,WH,6e4);Q(-FR-9,l+FR+9,H+FR,H+FR+9,.7,WH,6e4);}}
   const d=doorSpan();
   quad([[d.x1,0,.5],[d.x2,0,.5],[d.x2,200,.5],[d.x1,200,.5]],'#b08a5c',{stroke:'rgba(0,0,0,.45)',bias:7e4});
   if(S.door2){const e2=doorSpan(S.door2);quad([[e2.x1,0,.5],[e2.x2,0,.5],[e2.x2,200,.5],[e2.x1,200,.5]],'#b08a5c',{stroke:'rgba(0,0,0,.45)',bias:7e4});

@@ -407,15 +407,15 @@ const DEFB3=()=>({name:'Bedroom 3',rev:1,bedOn:true,ext:{N:false,S:true,W:true,E
   solids:[{kind:'ward',name:'wardrobe',x:0,y:349,w:151,h:45,ht:270,zone:50,access:true}],
   walk:60,access:'one',showWalk:true,showZones:true,sel:'bed',airOn:true,air:10});
 const SOFAS=['sofa1','sofa2','sofa3','sofa4','sofa5','sofa6'];
-const DEFGF=()=>({name:'Ground floor room',rev:9,noBed:true,bedOn:false,ext:{N:false,S:false,W:true,E:true},W:1027,L:362,H:273,bw:150,bl:190,head:'S',bx:0,by:0,
+const DEFGF=()=>({name:'Ground floor room',rev:10,noBed:true,bedOn:false,ext:{N:false,S:false,W:true,E:true},W:1027,L:362,H:273,bw:150,bl:190,head:'S',bx:0,by:0,
   outline:[[0,0],[922,0],[922,42],[1027,122],[1027,234],[922,314],[922,362],[0,362]],
-  desk:{on:true,name:'Table',table:true,x:300,y:130,w:200,h:105,zone:60},
-  sofa1:{on:true,name:'Sofa 1',x:780,y:100,w:165,h:100,ht:90,zone:0},
-  sofa2:{on:true,name:'Sofa 2',x:30,y:140,w:225,h:100,ht:90,zone:0},
-  sofa3:{on:true,name:'Sofa 3',x:30,y:30,w:100,h:100,ht:90,zone:0},
+  desk:{on:true,name:'Table',table:true,x:70,y:100,w:200,h:105,zone:60},
+  sofa1:{on:true,name:'Sofa 1',x:800,y:70,w:100,h:165,ht:90,zone:0},
+  sofa2:{on:true,name:'Sofa 2',x:480,y:40,w:100,h:225,ht:90,zone:0},
+  sofa3:{on:true,name:'Sofa 3',x:920,y:125,w:100,h:100,ht:90,zone:0},
   sofa4:{on:true,name:'Side table',kind:'table',x:867,y:2,w:55,h:50,ht:56,zone:0},
   sofa6:{on:true,name:'TV table',kind:'unit',tv:{w:111,h:65,d:5},x:790,y:317,w:115,h:45,ht:48,zone:0},
-  sofa5:{on:true,name:'Coffee table',kind:'table',x:631,y:175,w:125,h:70,ht:36,zone:0},
+  sofa5:{on:true,name:'Coffee table',kind:'table',x:631,y:170,w:125,h:70,ht:36,zone:0},
   ward:{on:false,x:0,y:0,w:50,h:50,zone:0,ht:273},
   rad:{on:false,wall:'W',x:0,w:0,d:0,clear:0},
   pipe:{on:false,x:0,y:0,w:10,h:10,zone:0,name:'chimney breast',ht:273},
@@ -1653,7 +1653,7 @@ function showFloor(on){
 function start(d){
   bindAll();
   let saved=false;
-  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,gf:9})[id]===undefined||d.rooms[id].rev===({b2:3,gf:9})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
+  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,gf:10})[id]===undefined||d.rooms[id].rev===({b2:3,gf:10})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
   else if(d&&d.S&&d.v===14){ROOMS.b4=Object.assign(DEF4(),d.S);if(!ROOMS.b4.win.ledge){ROOMS.b4.win.ledge=10;ROOMS.b4.rad.d=6;}saved=true;}
   if(ROOMS.b1&&ROOMS.b1.W===198)ROOMS.b1=DEF1();
   if(ROOMS.b1&&ROOMS.b1.fire&&!ROOMS.b1.fire.thick){ROOMS.b1.fire.thick=4;ROOMS.b1.fire.ht=114;}

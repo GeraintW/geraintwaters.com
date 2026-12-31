@@ -768,7 +768,7 @@ function render(){
   if(!S.win.none)s+='<text class="tag" x="'+(S.win.x+S.win.w/2)+'" y="'+(L+22)+'">WINDOW '+S.win.w+'</text>';else if(S.outline)s+='<text class="tag" x="'+(W-60)+'" y="'+(L+22)+'">BAY WINDOW</text>';
   svg.innerHTML=s;
   document.querySelectorAll('#seg button').forEach(b=>{const k=b.dataset.sel;b.classList.toggle('on',S.sel===k);b.setAttribute('aria-pressed',S.sel===k);if(k.startsWith('sofa'))b.style.display=(S[k]&&S[k].on)?'':'none';if(k==='desk')b.textContent=S.desk.name||'Desk';b.disabled=(k.startsWith('sofa')&&!(S[k]&&S[k].on))||(k==='bed'&&S.bedOn===false)||(k==='desk'&&!S.desk.on)||(k==='ward'&&!S.ward.on)||(k==='pipe'&&!S.pipe.on);});
-  $('b-rot').textContent=$('b-rot2').textContent='Rotate '+({bed:'bed',desk:(S.desk.name||'Desk').toLowerCase(),ward:'wardrobe',sofa1:'sofa 1',sofa2:'sofa 2',sofa3:'sofa 3',sofa4:'side table',sofa5:'coffee table',sofa6:'TV table',pipe:(S.pipe.name==='chimney breast'?'chimney breast':(S.pipe.name==='pipe box'?'pipes':S.pipe.name))}[S.sel]||'bed')+' 90°';
+  $('b-rot').textContent=$('b-rot2').textContent='Rotate '+({bed:'bed',desk:(S.desk.name||'Desk').toLowerCase(),ward:'wardrobe',...Object.fromEntries(SOFAS.map(k=>[k,((S[k]&&S[k].name)||'item').toLowerCase()])),pipe:(S.pipe.name==='chimney breast'?'chimney breast':(S.pipe.name==='pipe box'?'pipes':S.pipe.name))}[S.sel]||'bed')+' 90°';
 
   // verdict
   let cls,title,sub;
@@ -1680,9 +1680,10 @@ function showFloor(on){
 
 /* ---------- start ---------- */
 function start(d){
+  if(!(d&&d.v)){try{const t=localStorage.getItem('houseplanner.v1');if(t)d=JSON.parse(t);}catch(_){}}
   bindAll();
   let saved=false;
-  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,b3:2,gf:13})[id]===undefined||d.rooms[id].rev===({b2:3,b3:2,gf:13})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
+  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]){const REV={b2:3,b3:2,gf:13};if(REV[id]===undefined||d.rooms[id].rev===REV[id])ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);else{const n=ROOMDEF[id](),o=d.rooms[id];for(const q of ['bedOn','bw','bl','head','bx','by','walk','access','showWalk','showZones','airOn','air'])if(o[q]!==undefined)n[q]=o[q];ROOMS[id]=n;}}CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
   else if(d&&d.S&&d.v===14){ROOMS.b4=Object.assign(DEF4(),d.S);if(!ROOMS.b4.win.ledge){ROOMS.b4.win.ledge=10;ROOMS.b4.rad.d=6;}saved=true;}
   if(ROOMS.b1&&ROOMS.b1.W===198)ROOMS.b1=DEF1();
   if(ROOMS.b1&&ROOMS.b1.fire&&!ROOMS.b1.fire.thick){ROOMS.b1.fire.thick=4;ROOMS.b1.fire.ht=114;}
@@ -1693,6 +1694,7 @@ function start(d){
   if(!saved)bestFit();
   syncInputs();walkStart();render();
   try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>{ROOMS[CUR]=S;return{v:16,cur:CUR,rooms:ROOMS};});}catch(_){ }}
+{const _r=render;render=function(){_r.apply(this,arguments);try{ROOMS[CUR]=S;localStorage.setItem('houseplanner.v1',JSON.stringify({v:16,cur:CUR,rooms:ROOMS}));}catch(_){}};}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.ready)hot.ready(start);else start({});
 

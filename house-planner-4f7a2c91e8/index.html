@@ -378,7 +378,7 @@ const DEF2=()=>{const xl=y=>452+(y-54)*46/115,vs=[{kind:'void',name:'bay wall',x
     {kind:'rad',name:'radiator',x:478,y:179,w:20,h:90,zone:0},
     {kind:'tv',name:'TV',x:190,y:358,w:72,h:6,obstacle:false}]),
   walk:60,access:'one',showWalk:true,showZones:true,sel:'bed',airOn:true,air:10};};
-const DEF3=()=>({name:'Bathroom',rev:1,bedOn:false,ext:{N:false,S:true,W:false,E:false},W:276.5,L:196,H:270,bw:135,bl:190,head:'N',bx:0,by:0,
+const DEF3=()=>({name:'Bathroom',rev:2,bedOn:false,ext:{N:false,S:true,W:false,E:false},W:276.5,L:196,H:270,bw:135,bl:190,head:'N',bx:0,by:0,
   desk:{on:false,x:0,y:0,w:60,h:40,zone:0},
   ward:{on:false,x:0,y:0,w:50,h:50,zone:0},
   rad:{on:false,wall:'W',x:0,w:0,d:0,clear:0},
@@ -389,15 +389,16 @@ const DEF3=()=>({name:'Bathroom',rev:1,bedOn:false,ext:{N:false,S:true,W:false,E
   solids:[{kind:'fit',name:'toilet',x:223.5,y:126,w:36,h:47,ht:50,col:'#f4f4f2',zone:0,lab:true,access:true,zone:45},
     {kind:'fit',name:'sink',x:113.5,y:146,w:80,h:47,ht:82,col:'#f4f4f2',zone:0,lab:true,access:true,zone:45},
     {kind:'fit',name:'bath',x:0,y:9,w:86,h:179,ht:62,col:'#f4f4f2',zone:0,lab:true,access:true,zone:45},
-    {kind:'fit',name:'shower',x:266.5,y:0,w:10,h:84.8528,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:256.5,y:0,w:10,h:83.666,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:246.5,y:0,w:10,h:81.2404,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:236.5,y:0,w:10,h:77.4597,ht:196,col:'#e3edf2',zone:0,lab:true,access:true,zone:45},
-    {kind:'fit',name:'shower',x:226.5,y:0,w:10,h:72.111,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:216.5,y:0,w:10,h:64.8074,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:206.5,y:0,w:10,h:54.7723,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:196.5,y:0,w:10,h:40,ht:196,col:'#e3edf2',zone:0,lab:false},
-    {kind:'fit',name:'shower',x:191.5,y:0,w:5,h:20.4634,ht:196,col:'#e3edf2',zone:0,lab:false}],
+    {kind:'shower',name:'shower',x:266.5,y:0,w:10,h:84.8528,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:256.5,y:0,w:10,h:83.666,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:246.5,y:0,w:10,h:81.2404,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:236.5,y:0,w:10,h:77.4597,ht:196,col:'#e3edf2',zone:0,lab:true,access:true,zone:45},
+    {kind:'shower',name:'shower',x:226.5,y:0,w:10,h:72.111,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:216.5,y:0,w:10,h:64.8074,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:206.5,y:0,w:10,h:54.7723,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:196.5,y:0,w:10,h:40,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'shower',name:'shower',x:191.5,y:0,w:5,h:20.4634,ht:196,col:'#e3edf2',zone:0,lab:false},
+    {kind:'quad',name:'shower',obstacle:false,x:191.5,y:0,w:85,h:85,cx:276.5,cy:0,r:85,ht:196}],
   walk:60,access:'one',showWalk:true,showZones:true,sel:'pipe',airOn:false,air:10});
 const DEFB3=()=>({name:'Bedroom 3',rev:2,bedOn:true,ext:{N:false,S:true,W:true,E:false},W:446,L:394,H:270,bw:150,bl:190,head:'S',bx:105,by:14,
   desk:{on:true,name:'Desk',x:0,y:130,w:35,h:135,ht:77,zone:60},
@@ -717,6 +718,7 @@ function render(){
   for(const f of furniture())if(f.id==='ward'||f.id==='solid')s+=wd(f);
   for(const f of (S.solids||[]))if(f.kind==='fit')s+='<rect x="'+f.x+'" y="'+f.y+'" width="'+f.w+'" height="'+f.h+'" fill="'+f.col+'" stroke="#5a6e82" stroke-width="1"/>'+(f.lab?'<text class="lbl2" x="'+(f.x+f.w/2)+'" y="'+(f.y+f.h/2+3)+'">'+f.name+'</text>':'');
   for(const pc of (S.pics||[]))s+='<rect x="'+pc.x+'" y="0" width="'+pc.w+'" height="4" fill="#3a281c"/>';
+  for(const f of (S.solids||[]))if(f.kind==='quad')s+='<path d="M'+f.x+' '+f.cy+' A'+f.r+' '+f.r+' 0 0 0 '+f.cx+' '+(f.cy+f.r)+' L'+f.cx+' '+f.cy+' Z" fill="#e3edf2" stroke="#5a6e82" stroke-width="1"/><text class="lbl2" x="'+(f.cx-30)+'" y="'+(f.cy+30)+'">'+f.name+'</text>';
   for(const f of (S.solids||[]))if(f.kind==='fire3'||f.kind==='fire4')s+='<rect x="'+f.x+'" y="'+f.y+'" width="'+f.w+'" height="'+f.h+'" fill="#2a2d31" stroke="#5a6e82" stroke-width="1"/><rect x="'+(f.x+f.w/2-(f.kind==='fire4'?45:48))+'" y="'+(f.y+f.h-14)+'" width="'+(f.kind==='fire4'?90:96)+'" height="14" fill="#d1a366"/><text class="lbl2" x="'+(f.x+f.w/2)+'" y="'+(f.y+14)+'">fireplace</text>';
   for(const f of (S.solids||[]))if(f.kind==='rad')s+='<rect class="zone" x="'+f.x+'" y="'+f.y+'" width="'+f.w+'" height="'+f.h+'"/><rect class="rad" x="'+(f.x+f.w-10)+'" y="'+(f.y+10)+'" width="10" height="'+(f.h-20)+'" rx="2"/>';
   for(const f of (S.solids||[]))if(f.kind==='tv')s+='<rect x="'+f.x+'" y="'+f.y+'" width="'+f.w+'" height="'+f.h+'" fill="#222"/><text class="lbl2" x="'+(f.x+f.w/2)+'" y="'+(f.y-3)+'">TV</text>';
@@ -1086,7 +1088,14 @@ function draw3d(){
     B(cx-60,wy-14,14,4,122,147,pineD);B(cx+46,wy-14,14,4,122,147,pineD);
     B(cx-70,wy-20,140,20,147,158,pineL,{label:'fireplace 140 x 158'});}
   for(const pc of (S.pics||[]))pic3(pc);
-  for(const f of (S.solids||[])){if(f.kind==='fire3'){fire3(f);continue;}if(f.kind==='fire4'){fire4(f);continue;}if(f.kind==='ward'){box(f.x,f.y,f.w,f.h,0,f.ht||270,'#f7f6f2',{label:'wardrobe',stroke:'rgba(0,0,0,.35)'});if(f.doors)doors3(f,f.ht||270);}else if(f.kind==='fit')box(f.x,f.y,f.w,f.h,0,f.ht,f.col,{label:f.lab?f.name:'',stroke:'rgba(0,0,0,.35)'});else if(f.kind==='rad')box(f.x+f.w-10,f.y+10,10,f.h-20,12,72,'#f4f4f2',{label:'radiator'});else if(f.kind==='tv')box(f.x,f.y,f.w,f.h,143,185,'#222222',{label:'TV'});}
+  for(const f of (S.solids||[])){if(f.kind==='fire3'){fire3(f);continue;}if(f.kind==='fire4'){fire4(f);continue;}if(f.kind==='ward'){box(f.x,f.y,f.w,f.h,0,f.ht||270,'#f7f6f2',{label:'wardrobe',stroke:'rgba(0,0,0,.35)'});if(f.doors)doors3(f,f.ht||270);}else if(f.kind==='fit')box(f.x,f.y,f.w,f.h,0,f.ht,f.col,{label:f.lab?f.name:'',stroke:'rgba(0,0,0,.35)'});else if(f.kind==='rad')box(f.x+f.w-10,f.y+10,10,f.h-20,12,72,'#f4f4f2',{label:'radiator'});else if(f.kind==='tv')box(f.x,f.y,f.w,f.h,143,185,'#222222',{label:'TV'});
+    else if(f.kind==='quad'){const N=16,pt=i=>{const t=Math.PI-(i/N)*Math.PI/2;return[f.cx+f.r*Math.cos(t),f.cy+f.r*Math.sin(t)];};
+      for(let i=0;i<N;i++){const a1=pt(i),b1=pt(i+1),c1=[f.cx,f.cy];
+        quad([[c1[0],6,c1[1]],[a1[0],6,a1[1]],[b1[0],6,b1[1]]],'#f4f4f2',{stroke:'rgba(0,0,0,.12)'});
+        quad([[b1[0],6,b1[1]],[a1[0],6,a1[1]],[c1[0],6,c1[1]]],'#f4f4f2',{stroke:'rgba(0,0,0,.12)'});
+        quad([[a1[0],0,a1[1]],[b1[0],0,b1[1]],[b1[0],6,b1[1]],[a1[0],6,a1[1]]],'#e8ecef',{stroke:'rgba(0,0,0,.2)'});
+        const g=[[a1[0],6,a1[1]],[b1[0],6,b1[1]],[b1[0],f.ht,b1[1]],[a1[0],f.ht,a1[1]]];
+        quad(g,'rgba(190,222,240,.38)',{stroke:'#5b7f95'});quad([g[3],g[2],g[1],g[0]],'rgba(190,222,240,.38)',{stroke:'#5b7f95'});}}}
   if(S.fire&&S.fire.on){const fl=S.fire,th=fl.thick||fl.w,ht=fl.ht||114;
     box(fl.x+fl.w-th,fl.y,th,fl.h,0,ht-4,'#9a9a9a');
     box(fl.x,fl.y,fl.w,fl.h,ht-4,ht,'#8c8c8c',{label:'fireplace'});}
@@ -1683,7 +1692,7 @@ function start(d){
   if(!(d&&d.v)){try{const t=localStorage.getItem('houseplanner.v1');if(t)d=JSON.parse(t);}catch(_){}}
   bindAll();
   let saved=false;
-  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]){const REV={b2:3,b3:2,gf:13};if(REV[id]===undefined||d.rooms[id].rev===REV[id])ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);else{const n=ROOMDEF[id](),o=d.rooms[id];for(const q of ['bedOn','bw','bl','head','bx','by','walk','access','showWalk','showZones','airOn','air'])if(o[q]!==undefined)n[q]=o[q];ROOMS[id]=n;}}CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
+  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]){const REV={b2:3,b3:2,bath:2,gf:13};if(REV[id]===undefined||d.rooms[id].rev===REV[id])ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);else{const n=ROOMDEF[id](),o=d.rooms[id];for(const q of ['bedOn','bw','bl','head','bx','by','walk','access','showWalk','showZones','airOn','air'])if(o[q]!==undefined)n[q]=o[q];ROOMS[id]=n;}}CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
   else if(d&&d.S&&d.v===14){ROOMS.b4=Object.assign(DEF4(),d.S);if(!ROOMS.b4.win.ledge){ROOMS.b4.win.ledge=10;ROOMS.b4.rad.d=6;}saved=true;}
   if(ROOMS.b1&&ROOMS.b1.W===198)ROOMS.b1=DEF1();
   if(ROOMS.b1&&ROOMS.b1.fire&&!ROOMS.b1.fire.thick){ROOMS.b1.fire.thick=4;ROOMS.b1.fire.ht=114;}

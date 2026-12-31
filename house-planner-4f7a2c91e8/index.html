@@ -407,7 +407,7 @@ const DEFB3=()=>({name:'Bedroom 3',rev:1,bedOn:true,ext:{N:false,S:true,W:true,E
   solids:[{kind:'ward',name:'wardrobe',x:0,y:349,w:151,h:45,ht:270,zone:50,access:true}],
   walk:60,access:'one',showWalk:true,showZones:true,sel:'bed',airOn:true,air:10});
 const SOFAS=['sofa1','sofa2','sofa3','sofa4','sofa5','sofa6'];
-const DEFGF=()=>({name:'Ground floor room',rev:12,noBed:true,bedOn:false,ext:{N:false,S:false,W:true,E:true},W:1027,L:362,H:273,bw:150,bl:190,head:'S',bx:0,by:0,
+const DEFGF=()=>({name:'Ground floor room',rev:13,noBed:true,bedOn:false,ext:{N:false,S:false,W:true,E:true},W:1027,L:362,H:273,bw:150,bl:190,head:'S',bx:0,by:0,
   outline:[[0,0],[922,0],[922,42],[1027,122],[1027,234],[922,314],[922,362],[0,362]],
   desk:{on:true,name:'Table',table:true,x:70,y:45,w:200,h:105,zone:60},
   sofa1:{on:true,name:'Sofa 1',x:700,y:10,w:165,h:100,ht:90,zone:0},
@@ -420,7 +420,7 @@ const DEFGF=()=>({name:'Ground floor room',rev:12,noBed:true,bedOn:false,ext:{N:
   rad:{on:false,wall:'W',x:0,w:0,d:0,clear:0},
   pipe:{on:false,x:0,y:0,w:10,h:10,zone:0,name:'chimney breast',ht:273},
   win:{x:0,w:0,ledge:0,req:false,none:true},
-  wsegs:[{a:[0,202],b:[0,334],sill:0,top:230}],
+  wsegs:[{a:[0,75],b:[0,334],sill:0,top:230,sl:64}],
   pics:[{x:99.5,w:115,h:85,y0:120},{x:737.5,w:115,h:85,y0:120}],
   door:{w:92,clear:92,off:335,hinge:'L',swing:'in'},
   door2:{w:92,clear:92,off:619,hinge:'L',swing:'in'},
@@ -1014,7 +1014,7 @@ function draw3d(){
   // French doors with side lights and a top light (ground floor), from the garden-door photo
   if(S.wsegs&&S.wsegs.length&&!/^Bedroom/.test(S.name||'')){
     for(const w of S.wsegs){
-      const z0=w.a[1],l=w.b[1]-w.a[1],H=w.top,TR=Math.round(H*.85),SL=Math.round(l*.17),FR=5,GB=3,WH='#ffffff',ln='rgba(0,0,0,.28)';
+      const z0=w.a[1],l=w.b[1]-w.a[1],H=w.top,TR=Math.round(H*.85),SL=w.sl||Math.round(l*.17),FR=5,GB=3,WH='#ffffff',ln='rgba(0,0,0,.28)';
       const P=(t,y,d)=>[d,y,z0+t];
       const Q=(t0,t1,y0,y1,d,col,b)=>quad([P(t0,y0,d),P(t1,y0,d),P(t1,y1,d),P(t0,y1,d)],col,{stroke:ln,bias:b});
       Q(0,l,0,H,.3,'#cfe8f7',7e4);
@@ -1671,7 +1671,7 @@ function showFloor(on){
 function start(d){
   bindAll();
   let saved=false;
-  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,gf:12})[id]===undefined||d.rooms[id].rev===({b2:3,gf:12})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
+  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,gf:13})[id]===undefined||d.rooms[id].rev===({b2:3,gf:13})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
   else if(d&&d.S&&d.v===14){ROOMS.b4=Object.assign(DEF4(),d.S);if(!ROOMS.b4.win.ledge){ROOMS.b4.win.ledge=10;ROOMS.b4.rad.d=6;}saved=true;}
   if(ROOMS.b1&&ROOMS.b1.W===198)ROOMS.b1=DEF1();
   if(ROOMS.b1&&ROOMS.b1.fire&&!ROOMS.b1.fire.thick){ROOMS.b1.fire.thick=4;ROOMS.b1.fire.ht=114;}

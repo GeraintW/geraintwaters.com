@@ -343,6 +343,8 @@ header.top p{margin:0;color:var(--muted);max-width:62ch}
 const G=5;
 const DEF4=()=>({name:'Bedroom 4',bedOn:true,ext:{N:false,S:true,W:true,E:true},W:300,L:320,H:270,bw:135,bl:190,head:'N',bx:52,by:0,
   desk:{on:true,x:0,y:190,w:60,h:130,zone:60},
+  sofa1:{on:true,name:'Airer 1',kind:'airer',x:225,y:95,w:70,h:70,ht:110,zone:0},
+  sofa2:{on:true,name:'Airer 2',kind:'airer',x:130,y:240,w:70,h:70,ht:130,zone:0},
   ward:{on:true,x:240,y:220,w:60,h:100,zone:50},
   rad:{on:true,wall:'S',x:109,w:100,d:6,clear:10},
   pipe:{on:true,x:0,y:0,w:42,h:11,zone:0,name:'pipe box'},
@@ -352,6 +354,7 @@ const DEF4=()=>({name:'Bedroom 4',bedOn:true,ext:{N:false,S:true,W:true,E:true},
 const DEF=DEF4;
 const DEF1=()=>({name:'Bedroom 1',bedOn:false,ext:{N:false,S:true,W:false,E:true},W:298,L:279,H:270,bw:135,bl:190,head:'N',bx:0,by:0,
   desk:{on:true,x:89,y:219,w:120,h:60,zone:60},
+  sofa1:{on:true,name:'Vanity table',kind:'unit',x:0,y:170,w:40,h:90,ht:135,zone:0},
   ward:{on:true,x:243,y:150,w:55,h:100,zone:50},
   rad:{on:true,wall:'W',x:77,w:80,d:10,clear:10},
   pipe:{on:true,x:275,y:0,w:23,h:138,zone:0,name:'chimney breast'},
@@ -396,8 +399,9 @@ const DEF3=()=>({name:'Bathroom',rev:1,bedOn:false,ext:{N:false,S:true,W:false,E
     {kind:'fit',name:'shower',x:196.5,y:0,w:10,h:40,ht:196,col:'#e3edf2',zone:0,lab:false},
     {kind:'fit',name:'shower',x:191.5,y:0,w:5,h:20.4634,ht:196,col:'#e3edf2',zone:0,lab:false}],
   walk:60,access:'one',showWalk:true,showZones:true,sel:'pipe',airOn:false,air:10});
-const DEFB3=()=>({name:'Bedroom 3',rev:1,bedOn:true,ext:{N:false,S:true,W:true,E:false},W:446,L:394,H:270,bw:150,bl:190,head:'S',bx:105,by:14,
-  desk:{on:false,x:0,y:0,w:60,h:40,zone:0},
+const DEFB3=()=>({name:'Bedroom 3',rev:2,bedOn:true,ext:{N:false,S:true,W:true,E:false},W:446,L:394,H:270,bw:150,bl:190,head:'S',bx:105,by:14,
+  desk:{on:true,name:'Desk',x:0,y:130,w:35,h:135,ht:77,zone:60},
+  sofa1:{on:true,name:'Vanity table',kind:'table',x:5,y:0,w:90,h:40,ht:80,zone:0},
   ward:{on:true,x:290,y:330,w:156,h:64,zone:50,ht:270,doors:[[3,49,'L'],[52,49,'R'],[101,49,'R']]},
   rad:{on:false,wall:'W',x:0,w:0,d:0,clear:0},
   pipe:{on:true,x:151,y:358,w:139,h:36,zone:0,name:'chimney breast',ht:270},
@@ -904,7 +908,7 @@ function copySummary(){
    'Gaps: left '+Math.round(g.W)+' cm, right '+Math.round(g.E)+' cm, above '+Math.round(g.N)+' cm, below '+Math.round(g.S)+' cm. '+
    (l.pass?'Door, window, desk and wardrobe stay reachable with a '+S.walk+' cm walkway; narrowest route about '+l.pin+' cm.':'Does not pass the '+S.walk+' cm walkway test; narrowest route about '+l.pin+' cm.');
   let txt2=txt;
-  if(S.noBed){const it=[];if(S.desk&&S.desk.on)it.push([S.desk.name||'Desk',S.desk]);for(const k of SOFAS)if(S[k]&&S[k].on)it.push([S[k].name,S[k]]);
+  if(S.noBed||SOFAS.some(k=>S[k]&&S[k].on)){const it=[];if(S.desk&&S.desk.on)it.push([S.desk.name||'Desk',S.desk]);for(const k of SOFAS)if(S[k]&&S[k].on)it.push([S[k].name,S[k]]);
     txt2=txt+' Positions (x, y, width, depth in cm): '+it.map(q=>q[0]+' '+Math.round(q[1].x)+', '+Math.round(q[1].y)+', '+q[1].w+', '+q[1].h).join('; ')+'.';}
   const t=$('toast');
   const done=m=>{t.textContent=m;setTimeout(()=>{t.textContent='';},2200);};
@@ -1093,6 +1097,11 @@ function draw3d(){
         box(cx-(ns?14:7),cz-(ns?7:14),ns?28:14,ns?14:28,f.ht,f.ht+3,'#1a1a1c',sk);
         box(tx,tz,tw,td,f.ht+3,f.ht+3+tv.h,'#0e0f12',Object.assign({label:'TV 50"'},sk));}
       continue;}
+    if(f.kind==='airer'){const lg=3,lc='#c9ccd1',ht=f.ht,lo=Math.round(ht*.6),sk={stroke:'rgba(0,0,0,.3)'};
+      for(const ax of[f.x,f.x+f.w-lg])for(const az of[f.y,f.y+f.h-lg])box(ax,az,lg,lg,0,ht,lc,sk);
+      for(const y1 of[ht,lo]){box(f.x,f.y,f.w,2,y1-2,y1,lc,sk);box(f.x,f.y+f.h-2,f.w,2,y1-2,y1,lc,sk);box(f.x,f.y,2,f.h,y1-2,y1,lc,sk);box(f.x+f.w-2,f.y,2,f.h,y1-2,y1,lc,sk);
+        for(let o=14;o<f.h-4;o+=14)box(f.x+2,f.y+o,f.w-4,1.2,y1-1.2,y1,'#b9bcc2');}
+      box(f.x,f.y,f.w,f.h,ht,ht+.1,'#c9ccd1',{label:f.name+' '+f.w+'×'+f.h});continue;}
     if(f.kind==='table'){const lg=3,lc='#8c6a45';for(const ax of[f.x+3,f.x+f.w-lg-3])for(const az of[f.y+3,f.y+f.h-lg-3])box(ax,az,lg,lg,0,f.ht-3,lc);box(f.x,f.y,f.w,f.h,f.ht-3,f.ht,'#b98a58',{label:f.name+' '+f.w+'×'+f.h,stroke:'rgba(0,0,0,.35)'});continue;}
     const fc=facing(f),bt=22;
     box(f.x,f.y,f.w,f.h,0,45,'#c9b8a2',{label:f.name+' '+f.w+'×'+f.h,stroke:'rgba(0,0,0,.35)'});
@@ -1109,8 +1118,8 @@ function draw3d(){
       if(c.back==='N')box(c.x,c.y,c.w,bt,46,90,cc);else if(c.back==='S')box(c.x,c.y+c.h-bt,c.w,bt,46,90,cc);
       else if(c.back==='W')box(c.x,c.y,bt,c.h,46,90,cc);else box(c.x+c.w-bt,c.y,bt,c.h,46,90,cc);}}
   if(S.desk.on&&!S.desk.table){const f=S.desk,lg=4,lc='#8c6a45';
-    for(const ax of[f.x,f.x+f.w-lg])for(const az of[f.y,f.y+f.h-lg])box(ax,az,lg,lg,0,70,lc);
-    box(f.x,f.y,f.w,f.h,70,73,'#b98a58',{label:'desk '+f.w+'×'+f.h});
+    const dh=f.ht||73;for(const ax of[f.x,f.x+f.w-lg])for(const az of[f.y,f.y+f.h-lg])box(ax,az,lg,lg,0,dh-3,lc);
+    box(f.x,f.y,f.w,f.h,dh-3,dh,'#b98a58',{label:'desk '+f.w+'×'+f.h});
     // chair in front of the desk
     const k=facing(f),cs=45,gapc=12;let sx,sz;
     if(k==='E'){sx=f.x+f.w+gapc;sz=f.y+f.h/2-cs/2;}
@@ -1220,6 +1229,8 @@ function roomLabels(){
   const cl=$('c-pipe').parentElement;if(cl&&cl.lastChild)cl.lastChild.textContent=cap;
   const rl=$('f-rx').parentElement.firstChild;if(rl&&rl.nodeType===3)rl.textContent=(S.rad.wall==='W'||S.rad.wall==='E')?'Along wall from door wall':'From left wall';
   {const dl=$('c-desk').parentElement;if(dl&&dl.lastChild)dl.lastChild.textContent=(S.desk.name||'Desk')+' stays';}
+  for(const k of SOFAS){const c=document.querySelector('#seg [data-sel="'+k+'"]');if(c){const on=!!(S[k]&&S[k].on);c.style.display=on?'':'none';if(on)c.textContent=S[k].name;}}
+  {const dc=document.querySelector('#seg [data-sel="desk"]');if(dc)dc.style.display=(S.desk&&S.desk.on)||!S.noBed?'':'none';}
   $('measured').textContent=NOTES[CUR]||'';
   $('c-bed').checked=S.bedOn!==false;
   {const nb=!!S.noBed,hide=(e,on)=>{if(e)e.style.display=on?'none':'';};
@@ -1671,7 +1682,7 @@ function showFloor(on){
 function start(d){
   bindAll();
   let saved=false;
-  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,gf:13})[id]===undefined||d.rooms[id].rev===({b2:3,gf:13})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
+  if(d&&d.v===16&&d.rooms){for(const id of Object.keys(ROOMDEF))if(d.rooms[id]&&(({b2:3,b3:2,gf:13})[id]===undefined||d.rooms[id].rev===({b2:3,b3:2,gf:13})[id]))ROOMS[id]=Object.assign(ROOMDEF[id](),d.rooms[id]);CUR=ROOMDEF[d.cur]?d.cur:'b4';saved=true;}
   else if(d&&d.S&&d.v===14){ROOMS.b4=Object.assign(DEF4(),d.S);if(!ROOMS.b4.win.ledge){ROOMS.b4.win.ledge=10;ROOMS.b4.rad.d=6;}saved=true;}
   if(ROOMS.b1&&ROOMS.b1.W===198)ROOMS.b1=DEF1();
   if(ROOMS.b1&&ROOMS.b1.fire&&!ROOMS.b1.fire.thick){ROOMS.b1.fire.thick=4;ROOMS.b1.fire.ht=114;}
